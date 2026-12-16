@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindful Paws — Boutique Pet Grooming</title>
+<style>
+  :root {
+    --sage: #7a9e7e;
+    --sage-dark: #557a5a;
+    --sage-light: #e6efe6;
+    --cream: #faf7f2;
+    --sand: #efe6d8;
+    --ink: #2f3a33;
+    --muted: #6b766e;
+    --accent: #d9a47a;
+    --white: #ffffff;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(47, 58, 51, 0.08);
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; line-height: 1.2; }
+  a { color: inherit; }
+  .container { width: min(1100px, 92%); margin: 0 auto; }
+  section { padding: 96px 0; }
+  .section-head { text-align: center; max-width: 620px; margin: 0 auto 48px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .75rem; color: var(--sage-dark); font-weight: 600; }
+  .section-head h2 { font-size: clamp(2rem, 4vw, 2.6rem); margin: 8px 0 12px; }
+  .section-head p { color: var(--muted); }
+
+  /* Buttons */
+  .btn {
+    display: inline-block; border: none; cursor: pointer; font: inherit; font-weight: 600;
+    padding: 14px 28px; border-radius: 999px; text-decoration: none;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease), color .25s;
+  }
+  .btn-primary { background: var(--sage-dark); color: var(--white); box-shadow: 0 6px 18px rgba(85,122,90,.3); }
+  .btn-primary:hover { background: var(--ink); transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: var(--sage-dark); border: 2px solid var(--sage); }
+  .btn-ghost:hover { background: var(--sage-light); transform: translateY(-2px); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+  /* Nav */
+  nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    transition: background .35s var(--ease), box-shadow .35s var(--ease), padding .35s var(--ease);
+    padding: 22px 0;
+  }
+  nav.scrolled { background: rgba(250,247,242,.92); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,.05); padding: 12px 0; }
+  nav .container { display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-family: Georgia, serif; font-size: 1.4rem; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .logo span { color: var(--sage-dark); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: .95rem; color: var(--muted); transition: color .2s; }
+  .nav-links a:hover { color: var(--sage-dark); }
+  .menu-toggle { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--ink); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 80% 20%, var(--sage-light), transparent 55%),
+                radial-gradient(circle at 10% 90%, var(--sand), transparent 50%), var(--cream);
+    padding-top: 120px;
+  }
+  .hero .container { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); margin: 14px 0 20px; }
+  .hero h1 em { color: var(--sage-dark); font-style: italic; }
+  .hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 480px; margin-bottom: 32px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-art { position: relative; aspect-ratio: 1; }
+  .blob {
+    position: absolute; inset: 6%; border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%;
+    background: linear-gradient(145deg, var(--sage), var(--sage-dark));
+    animation: morph 12s ease-in-out infinite;
+    display: grid; place-items: center; box-shadow: var(--shadow);
+  }
+  .blob svg { width: 55%; opacity: .95; animation: float 6s ease-in-out infinite; }
+  .bubble { position: absolute; border-radius: 50%; background: var(--white); opacity: .7; animation: float 7s ease-in-out infinite; }
+  .bubble.b1 { width: 60px; height: 60px; top: 2%; left: 8%; }
+  .bubble.b2 { width: 36px; height: 36px; bottom: 10%; right: 4%; animation-delay: -2s; }
+  .bubble.b3 { width: 22px; height: 22px; top: 30%; right: 0; animation-delay: -4s; }
+  @keyframes morph {
+    0%,100% { border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%; }
+    50% { border-radius: 58% 42% 45% 55% / 42% 58% 42% 58%; }
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  .hero-stats { display: flex; gap: 36px; margin-top: 44px; }
+  .hero-stats strong { display: block; font-family: Georgia, serif; font-size: 1.8rem; color: var(--sage-dark); font-weight: normal; }
+  .hero-stats span { font-size: .85rem; color: var(--muted); }
+
+  /* Quiz */
+  #quiz { background: var(--white); }
+  .quiz-card {
+    max-width: 720px; margin: 0 auto; background: var(--cream); border-radius: 28px;
+    padding: 48px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+  }
+  .progress { height: 6px; background: var(--sand); border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
+  .progress-bar { height: 100%; width: 0; background: var(--sage); border-radius: 99px; transition: width .5s var(--ease); }
+  .step-label { font-size: .85rem; color: var(--muted); margin-bottom: 28px; }
+  .quiz-stage { position: relative; min-height: 300px; }
+  .quiz-step {
+    position: absolute; inset: 0; opacity: 0; transform: translateX(40px); pointer-events: none;
+    transition: opacity .45s var(--ease), transform .45s var(--ease);
+  }
+  .quiz-step.active { opacity: 1; transform: translateX(0); pointer-events: auto; position: relative; }
+  .quiz-step.leaving { opacity: 0; transform: translateX(-40px); }
+  .quiz-step h3 { font-size: 1.7rem; margin-bottom: 24px; }
+  .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; }
+  .option {
+    background: var(--white); border: 2px solid transparent; border-radius: var(--radius);
+    padding: 20px 14px; cursor: pointer; text-align: center; font: inherit; color: var(--ink);
+    transition: border-color .25s, transform .25s var(--ease), box-shadow .25s;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+  .option:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .option.selected { border-color: var(--sage); background: var(--sage-light); }
+  .option .icon { font-size: 2rem; display: block; margin-bottom: 6px; }
+  .option .name { font-weight: 600; display: block; }
+  .option .sub { font-size: .8rem; color: var(--muted); }
+  .option[disabled] { opacity: .35; cursor: not-allowed; transform: none; box-shadow: none; }
+  .quiz-nav { display: flex; justify-content: space-between; margin-top: 32px; }
+  .result { text-align: center; }
+  .result .price {
+    font-family: Georgia, serif; font-size: clamp(3rem, 8vw, 4.5rem); color: var(--sage-dark); margin: 8px 0;
+  }
+  .result .summary { color: var(--muted); margin-bottom: 8px; }
+  .breakdown { display: inline-block; text-align: left; background: var(--white); border-radius: var(--radius); padding: 18px 24px; margin: 18px 0 28px; font-size: .92rem; min-width: 280px; }
+  .breakdown div { display: flex; justify-content: space-between; gap: 24px; padding: 4px 0; }
+  .breakdown div.total { border-top: 1px dashed var(--sand); margin-top: 6px; padding-top: 10px; font-weight: 700; }
+  .result-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .note { font-size: .8rem; color: var(--muted); margin-top: 18px; }
+
+  /* Services */
+  .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .service {
+    background: var(--white); border-radius: var(--radius); padding: 32px 26px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    position: relative;
+  }
+  .service:hover { transform: translateY(-8px); box-shadow: 0 18px 40px rgba(47,58,51,.12); }
+  .service .s-icon { width: 56px; height: 56px; border-radius: 16px; background: var(--sage-light); display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 20px; }
+  .service h3 { font-size: 1.35rem; margin-bottom: 8px; }
+  .service p { color: var(--muted); font-size: .92rem; flex: 1; }
+  .service ul { list-style: none; margin: 16px 0; font-size: .88rem; }
+  .service li::before { content: "✓ "; color: var(--sage-dark); font-weight: 700; }
+  .service .price-tag { font-family: Georgia, serif; font-size: 2rem; color: var(--sage-dark); margin-bottom: 16px; }
+  .service .price-tag small { font-size: .85rem; color: var(--muted); font-family: inherit; }
+  .service.featured { background: var(--sage-dark); color: var(--white); }
+  .service.featured p, .service.featured .price-tag small { color: rgba(255,255,255,.8); }
+  .service.featured .price-tag, .service.featured li::before { color: var(--white); }
+  .service.featured .s-icon { background: rgba(255,255,255,.15); }
+  .service.featured .btn-ghost { color: var(--white); border-color: rgba(255,255,255,.6); }
+  .service.featured .btn-ghost:hover { background: rgba(255,255,255,.12); }
+  .badge { position: absolute; top: 18px; right: 18px; background: var(--accent); color: var(--white); font-size: .7rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; letter-spacing: .05em; }
+
+  /* Gallery */
+  #gallery { background: var(--white); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 16px; }
+  .g-item {
+    border-radius: var(--radius); overflow: hidden; position: relative; cursor: pointer;
+    display: grid; place-items: center; color: rgba(255,255,255,.9);
+  }
+  .g-item:nth-child(1) { grid-column: span 2; grid-row: span 2; background: linear-gradient(135deg, #9dbfa0, #557a5a); }
+  .g-item:nth-child(2) { background: linear-gradient(135deg, #e8c9a8, #d9a47a); }
+  .g-item:nth-child(3) { background: linear-gradient(135deg, #b8cfd6, #7c9fab); }
+  .g-item:nth-child(4) { grid-row: span 2; background: linear-gradient(135deg, #d8c3d9, #a88aa9); }
+  .g-item:nth-child(5) { background: linear-gradient(135deg, #f0dcb6, #c9a86a); }
+  .g-item:nth-child(6) { background: linear-gradient(135deg, #a7c4b5, #6b9481); }
+  .g-item .ph { text-align: center; transition: transform .5s var(--ease); }
+  .g-item .ph .emoji { font-size: 3rem; display: block; }
+  .g-item:nth-child(1) .ph .emoji { font-size: 5rem; }
+  .g-item .ph small { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+  .g-item .caption {
+    position: absolute; inset: auto 0 0 0; padding: 18px; background: linear-gradient(transparent, rgba(0,0,0,.45));
+    transform: translateY(100%); transition: transform .4s var(--ease); font-weight: 600;
+  }
+  .g-item:hover .caption, .g-item:focus .caption { transform: translateY(0); }
+  .g-item:hover .ph { transform: scale(1.12); }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(30,38,33,.85); z-index: 100; display: grid; place-items: center;
+    opacity: 0; pointer-events: none; transition: opacity .35s var(--ease);
+  }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox-inner {
+    width: min(640px, 90vw); aspect-ratio: 4/3; border-radius: 24px; display: grid; place-items: center;
+    color: var(--white); text-align: center; transform: scale(.92); transition: transform .35s var(--ease);
+  }
+  .lightbox.open .lightbox-inner { transform: scale(1); }
+  .lightbox-inner .emoji { font-size: 6rem; }
+  .lightbox-close { position: absolute; top: 24px; right: 30px; background: none; border: none; color: var(--white); font-size: 2.2rem; cursor: pointer; }
+
+  /* Booking */
+  .booking-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
+  .booking-info h2 { font-size: clamp(2rem, 4vw, 2.6rem); margin: 8px 0 16px; }
+  .booking-info p { color: var(--muted); margin-bottom: 24px; }
+  .info-list { list-style: none; }
+  .info-list li { display: flex; gap: 14px; align-items: center; padding: 10px 0; }
+  .info-list .ic { width: 42px; height: 42px; border-radius: 12px; background: var(--sage-light); display: grid; place-items: center; }
+  form.booking { background: var(--white); padding: 40px; border-radius: 28px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .field { margin-bottom: 20px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 6px; }
+  input, select {
+    width: 100%; padding: 14px 16px; border-radius: 12px; border: 2px solid var(--sand); background: var(--cream);
+    font: inherit; color: var(--ink); transition: border-color .25s, background .25s, box-shadow .25s;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--sage); background: var(--white); box-shadow: 0 0 0 4px var(--sage-light); }
+  .field.invalid input { border-color: #c96f5b; }
+  .error { color: #c96f5b; font-size: .78rem; height: 0; overflow: hidden; transition: height .25s var(--ease); }
+  .field.invalid .error { height: 1.3em; margin-top: 4px; }
+  .estimate-chip {
+    display: none; background: var(--sage-light); color: var(--sage-dark); padding: 10px 16px; border-radius: 12px;
+    font-size: .88rem; margin-bottom: 20px; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .estimate-chip.show { display: flex; animation: fadeUp .4s var(--ease); }
+  .estimate-chip button { background: none; border: none; cursor: pointer; color: var(--sage-dark); font-size: 1.1rem; }
+  form.booking .btn { width: 100%; margin-top: 6px; }
+  .success {
+    position: absolute; inset: 0; background: var(--white); display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; padding: 40px; opacity: 0; pointer-events: none;
+    transform: scale(.96); transition: opacity .45s var(--ease), transform .45s var(--ease);
+  }
+  .success.show { opacity: 1; pointer-events: auto; transform: scale(1); }
+  .success .check {
+    width: 80px; height: 80px; border-radius: 50%; background: var(--sage); color: var(--white);
+    display: grid; place-items: center; font-size: 2.4rem; margin-bottom: 20px;
+  }
+  .success.show .check { animation: pop .5s var(--ease); }
+  .success h3 { font-size: 1.8rem; margin-bottom: 10px; }
+  .success p { color: var(--muted); margin-bottom: 24px; }
+  @keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Footer */
+  footer { background: var(--ink); color: rgba(255,255,255,.75); padding: 48px 0; text-align: center; font-size: .9rem; }
+  footer .logo { justify-content: center; color: var(--white); margin-bottom: 10px; }
+  footer .logo span { color: #a8c9ab; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: .1s; } .reveal.d2 { transition-delay: .2s; } .reveal.d3 { transition-delay: .3s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .booking-wrap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    section { padding: 72px 0; }
+    .hero .container { grid-template-columns: 1fr; text-align: center; }
+    .hero p.lead { margin-left: auto; margin-right: auto; }
+    .hero-actions, .hero-stats { justify-content: center; }
+    .hero-art { max-width: 300px; margin: 0 auto; order: -1; }
+    .menu-toggle { display: block; }
+    .nav-links {
+      position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0;
+      background: var(--cream); box-shadow: 0 10px 20px rgba(0,0,0,.06);
+      max-height: 0; overflow: hidden; transition: max-height .4s var(--ease);
+    }
+    .nav-links.open { max-height: 320px; }
+    .nav-links li a { display: block; padding: 14px 6%; }
+    .quiz-card { padding: 32px 22px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+    .g-item:nth-child(4) { grid-row: span 1; }
+    .field-row { grid-template-columns: 1fr; }
+    form.booking { padding: 28px 22px; }
+  }
+  @media (max-width: 520px) {
+    .services-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="nav">
+  <div class="container">
+    <a href="#home" class="logo">🐾 Mindful <span>Paws</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#quiz">Price Quiz</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#booking">Book Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero" id="home">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Boutique Pet Grooming Salon</span>
+      <h1>Where grooming <em>meets calm</em></h1>
+      <p class="lead">At Mindful Paws, every pet is groomed in a quiet, low-stress space with gentle hands, soothing music, and all the time they need.</p>
+      <div class="hero-actions">
+        <a href="#quiz" class="btn btn-primary">Get a Price Estimate</a>
+        <a href="#booking" class="btn btn-ghost">Book a Visit</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>1:1</strong><span>One pet at a time</span></div>
+        <div><strong>Fear-Free</strong><span>Certified groomers</span></div>
+        <div><strong>4.9★</strong><span>Happy pet parents</span></div>
+      </div>
+    </div>
+    <div class="hero-art reveal d2" aria-hidden="true">
+      <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
+      <div class="blob">
+        <svg viewBox="0 0 100 100" fill="#fff">
+          <ellipse cx="50" cy="66" rx="22" ry="18"/>
+          <ellipse cx="24" cy="42" rx="9" ry="12" transform="rotate(-20 24 42)"/>
+          <ellipse cx="40" cy="26" rx="9" ry="12" transform="rotate(-6 40 26)"/>
+          <ellipse cx="60" cy="26" rx="9" ry="12" transform="rotate(6 60 26)"/>
+          <ellipse cx="76" cy="42" rx="9" ry="12" transform="rotate(20 76 42)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Booking Quiz -->
+<section id="quiz">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Quick Price Estimate</span>
+      <h2>Find the perfect pamper</h2>
+      <p>Answer three quick questions and we'll estimate the cost of your pet's visit.</p>
+    </div>
+
+    <div class="quiz-card reveal d1">
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="step-label" id="stepLabel">Question 1 of 3</div>
+
+      <div class="quiz-stage" id="quizStage">
+        <!-- Step 1 -->
+        <div class="quiz-step active" data-step="0">
+          <h3>What kind of pet do you have?</h3>
+          <div class="options" data-key="pet">
+            <button type="button" class="option" data-value="dog"><span class="icon">🐶</span><span class="name">Dog</span></button>
+            <button type="button" class="option" data-value="cat"><span class="icon">🐱</span><span class="name">Cat</span></button>
+            <button type="button" class="option" data-value="small"><span class="icon">🐰</span><span class="name">Small Pet</span><span class="sub">Rabbit, guinea pig…</span></button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="quiz-step" data-step="1">
+          <h3>How big is your pet?</h3>
+          <div class="options" data-key="size">
+            <button type="button" class="option" data-value="small"><span class="icon">🤏</span><span class="name">Small</span><span class="sub">Under 20 lbs</span></button>
+            <button type="button" class="option" data-value="medium"><span class="icon">✋</span><span class="name">Medium</span><span class="sub">20–50 lbs</span></button>
+            <button type="button" class="option" data-value="large"><span class="icon">💪</span><span class="name">Large</span><span class="sub">50–90 lbs</span></button>
+            <button type="button" class="option" data-value="xl"><span class="icon">🦣</span><span class="name">Extra Large</span><span class="sub">90+ lbs</span></button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="quiz-step" data-step="2">
+          <h3>Which service would you like?</h3>
+          <div class="options" data-key="service">
+            <button type="button" class="option" data-value="bath"><span class="icon">🛁</span><span class="name">Bath &amp; Brush</span><span class="sub">from $45</span></button>
+            <button type="button" class="option" data-value="full"><span class="icon">✂️</span><span class="name">Full Groom</span><span class="sub">from $75</span></button>
+            <button type="button" class="option" data-value="spa"><span class="icon">🌿</span><span class="name">Spa Day</span><span class="sub">from $120</span></button>
+            <button type="button" class="option" data-value="puppy"><span class="icon">🍼</span><span class="name">Puppy First Groom</span><span class="sub">from $55</span></button>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div class="quiz-step result" data-step="3">
+          <span class="eyebrow">Your Estimate</span>
+          <div class="price" id="resultPrice">$0</div>
+          <p class="summary" id="resultSummary"></p>
+          <div class="breakdown" id="breakdown"></div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary" id="bookFromQuiz">Book This Service</button>
+            <button type="button" class="btn btn-ghost" id="restartQuiz">Start Over</button>
+          </div>
+          <p class="note">Final price may vary slightly based on coat condition and matting.</p>
+        </div>
+      </div>
+
+      <div class="quiz-nav" id="quizNav">
+        <button type="button" class="btn btn-ghost" id="prevBtn" disabled>← Back</button>
+        <button type="button" class="btn btn-primary" id="nextBtn" disabled>Next →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Services</span>
+      <h2>Gentle care, beautifully done</h2>
+      <p>Every service includes a calm-down period, nail trim, and a gentle, unhurried pace.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service reveal">
+        <div class="s-icon">🛁</div>
+        <h3>Bath &amp; Brush</h3>
+        <p>A soothing warm bath with natural shampoo, followed by a thorough brush-out and blow dry.</p>
+        <ul><li>Oatmeal shampoo</li><li>Brush-out</li><li>Ear cleaning</li></ul>
+        <div class="price-tag">$45 <small>/ visit</small></div>
+        <button class="btn btn-ghost" data-book="bath">Book</button>
+      </article>
+      <article class="service featured reveal d1">
+        <span class="badge">POPULAR</span>
+        <div class="s-icon">✂️</div>
+        <h3>Full Groom</h3>
+        <p>Everything in Bath &amp; Brush plus a breed-appropriate haircut and styling finish.</p>
+        <ul><li>Bath &amp; brush</li><li>Custom haircut</li><li>Paw &amp; face tidy</li></ul>
+        <div class="price-tag">$75 <small>/ visit</small></div>
+        <button class="btn btn-ghost" data-book="full">Book</button>
+      </article>
+      <article class="service reveal d2">
+        <div class="s-icon">🌿</div>
+        <h3>Spa Day</h3>
+        <p>Our signature indulgence: full groom with aromatherapy, a blueberry facial, and paw balm massage.</p>
+        <ul><li>Full groom</li><li>Blueberry facial</li><li>Paw massage</li></ul>
+        <div class="price-tag">$120 <small>/ visit</small></div>
+        <button class="btn btn-ghost" data-book="spa">Book</button>
+      </article>
+      <article class="service reveal d3">
+        <div class="s-icon">🍼</div>
+        <h3>Puppy First Groom</h3>
+        <p>A slow, playful introduction to grooming for pups under 6 months, building trust from day one.</p>
+        <ul><li>Gentle bath</li><li>Nail intro</li><li>Treats &amp; play</li></ul>
+        <div class="price-tag">$55 <small>/ visit</small></div>
+        <button class="btn btn-ghost" data-book="puppy">Book</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Gallery</span>
+      <h2>Fresh, fluffy &amp; relaxed</h2>
+      <p>A peek at some of our favorite calm clients. (Photos coming soon.)</p>
+    </div>
+    <div class="gallery-grid reveal d1">
+      <div class="g-item" tabindex="0" data-emoji="🐕" data-caption="Bella after her Spa Day"><div class="ph"><span class="emoji">🐕</span><small>Image placeholder</small></div><div class="caption">Bella after her Spa Day</div></div>
+      <div class="g-item" tabindex="0" data-emoji="🐈" data-caption="Milo's gentle brush-out"><div class="ph"><span class="emoji">🐈</span><small>Image placeholder</small></div><div class="caption">Milo's gentle brush-out</div></div>
+      <div class="g-item" tabindex="0" data-emoji="🐩" data-caption="Coco's teddy bear cut"><div class="ph"><span class="emoji">🐩</span><small>Image placeholder</small></div><div class="caption">Coco's teddy bear cut</div></div>
+      <div class="g-item" tabindex="0" data-emoji="🐕‍🦺" data-caption="Max, bath day champion"><div class="ph"><span class="emoji">🐕‍🦺</span><small>Image placeholder</small></div><div class="caption">Max, bath day champion</div></div>
+      <div class="g-item" tabindex="0" data-emoji="🐶" data-caption="Luna's first groom"><div class="ph"><span class="emoji">🐶</span><small>Image placeholder</small></div><div class="caption">Luna's first groom</div></div>
+      <div class="g-item" tabindex="0" data-emoji="🐇" data-caption="Clover, fluffed to perfection"><div class="ph"><span class="emoji">🐇</span><small>Image placeholder</small></div><div class="caption">Clover, fluffed to perfection</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <div class="lightbox-inner" id="lightboxInner"><div><div class="emoji" id="lbEmoji"></div><p id="lbCaption"></p></div></div>
+</div>
+
+<!-- Booking -->
+<section id="booking">
+  <div class="container booking-wrap">
+    <div class="booking-info reveal">
+      <span class="eyebrow">Book a Visit</span>
+      <h2>Reserve your calm appointment</h2>
+      <p>Send us your details and we'll call to confirm a time that works for you and your pet.</p>
+      <ul class="info-list">
+        <li><span class="ic">📍</span><span>128 Willow Lane, Suite B</span></li>
+        <li><span class="ic">🕒</span><span>Tue–Sat · 9am – 6pm</span></li>
+        <li><span class="ic">📞</span><span>(555) 012-7297</span></li>
+      </ul>
+    </div>
+
+    <form class="booking reveal d1" id="bookingForm" novalidate>
+      <div class="estimate-chip" id="estimateChip">
+        <span id="estimateText"></span>
+        <button type="button" id="clearEstimate" aria-label="Clear selected service">×</button>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="petName">Pet name</label>
+          <input id="petName" name="petName" type="text" placeholder="e.g. Biscuit" autocomplete="off">
+          <div class="error">Please enter your pet's name.</div>
+        </div>
+        <div class="field">
+          <label for="ownerName">Owner name</label>
+          <input id="ownerName" name="ownerName" type="text" placeholder="Your full name" autocomplete="name">
+          <div class="error">Please enter your name.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" placeholder="(555) 123-4567" autocomplete="tel">
+        <div class="error">Please enter a valid phone number (at least 10 digits).</div>
+      </div>
+      <div class="field">
+        <label for="date">Preferred date</label>
+        <input id="date" name="date" type="date">
+        <div class="error">Please choose a date from tomorrow onward (we're closed Sun &amp; Mon).</div>
+      </div>
+      <button type="submit" class="btn btn-primary">Request Appointment</button>
+
+      <div class="success" id="success" aria-live="polite">
+        <div class="check">✓</div>
+        <h3>You're booked in!</h3>
+        <p id="successMsg"></p>
+        <button type="button" class="btn btn-ghost" id="newBooking">Make another booking</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">🐾 Mindful <span>Paws</span></div>
+  <p>Where grooming meets calm · © <span id="year"></span> Mindful Paws</p>
+</footer>
+
+<script>
+(function () {
+  /* ---------- Nav ---------- */
+  const nav = document.getElementById('nav');
+  const navLinks = document.getElementById('navLinks');
+  const menuToggle = document.getElementById('menuToggle');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 30), { passive: true });
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  /* ---------- Reveal on scroll ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- Pricing data ---------- */
+  const SERVICES = {
+    bath:  { name: 'Bath & Brush',      base: 45 },
+    full:  { name: 'Full Groom',        base: 75 },
+    spa:   { name: 'Spa Day',           base: 120 },
+    puppy: { name: 'Puppy First Groom', base: 55 }
+  };
+  const SIZES = {
+    small:  { name: 'Small',       add: 0 },
+    medium: { name: 'Medium',      add: 10 },
+    large:  { name: 'Large',       add: 20 },
+    xl:     { name: 'Extra Large', add: 35 }
+  };
+  const PETS = {
+    dog:   { name: 'Dog',       add: 0 },
+    cat:   { name: 'Cat',       add: 10, note: 'Cat handling' },
+    small: { name: 'Small Pet', add: -10, note: 'Small pet discount' }
+  };
+
+  function estimate(sel) {
+    const s = SERVICES[sel.service], z = SIZES[sel.size], p = PETS[sel.pet];
+    // Puppy First Groom caps the size surcharge at the medium rate
+    const sizeAdd = sel.service === 'puppy' ? Math.min(z.add, 10) : z.add;
+    const lines = [[s.name + ' (base)', s.base]];
+    if (sizeAdd) lines.push([z.name + ' size', sizeAdd]);
+    if (p.add) lines.push([p.note, p.add]);
+    const total = Math.max(25, lines.reduce((t, l) => t + l[1], 0));
+    return { total, lines };
+  }
+
+  /* ---------- Quiz ---------- */
+  const steps = [...document.querySelectorAll('.quiz-step')];
+  const keys = ['pet', 'size', 'service'];
+  const sel = {};
+  let current = 0;
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const quizNav = document.getElementById('quizNav');
+  const progressBar = document.getElementById('progressBar');
+  const stepLabel = document.getElementById('stepLabel');
+
+  function applyConstraints() {
+    // Small pets come in "small" only; Puppy First Groom is for dogs only.
+    const sizeOpts = document.querySelectorAll('[data-key="size"] .option');
+    sizeOpts.forEach(o => {
+      const off = sel.pet === 'small' && o.dataset.value !== 'small';
+      o.disabled = off;
+      if (off && o.classList.contains('selected')) { o.classList.remove('selected'); delete sel.size; }
+    });
+    if (sel.pet === 'cat') {
+      // Cats rarely exceed large
+      const xl = document.querySelector('[data-key="size"] [data-value="xl"]');
+      xl.disabled = true;
+      if (sel.size === 'xl') { xl.classList.remove('selected'); delete sel.size; }
+    }
+    const puppy = document.querySelector('[data-key="service"] [data-value="puppy"]');
+    puppy.disabled = sel.pet !== 'dog' && !!sel.pet;
+    puppy.querySelector('.sub').textContent = puppy.disabled ? 'Dogs only' : 'from $55';
+    if (puppy.disabled && sel.service === 'puppy') { puppy.classList.remove('selected'); delete sel.service; }
+  }
+
+  function updateUI() {
+    const done = current >= 3;
+    progressBar.style.width = (done ? 100 : (current / 3) * 100 + 8) + '%';
+    stepLabel.textContent = done ? 'All done!' : `Question ${current + 1} of 3`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = !sel[keys[current]];
+    nextBtn.textContent = current === 2 ? 'See Estimate →' : 'Next →';
+    quizNav.style.display = done ? 'none' : 'flex';
+  }
+
+  function goTo(n) {
+    if (n === current) return;
+    const from = steps[current], to = steps[n];
+    const forward = n > current;
+    from.classList.add('leaving');
+    if (!forward) from.style.transform = 'translateX(40px)';
+    setTimeout(() => {
+      from.classList.remove('active', 'leaving');
+      from.style.transform = '';
+      to.style.transform = forward ? 'translateX(40px)' : 'translateX(-40px)';
+      to.classList.add('active');
+      requestAnimationFrame(() => requestAnimationFrame(() => { to.style.transform = ''; }));
+    }, 280);
+    current = n;
+    if (n === 3) renderResult();
+    updateUI();
+  }
+
+  document.querySelectorAll('.options').forEach(group => {
+    group.addEventListener('click', e => {
+      const btn = e.target.closest('.option');
+      if (!btn || btn.disabled) return;
+      group.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+      btn.classList.add('selected');
+      sel[group.dataset.key] = btn.dataset.value;
+      applyConstraints();
+      updateUI();
+      // auto-advance for a smooth flow
+      clearTimeout(group._t);
+      group._t = setTimeout(() => { if (sel[keys[current]] && current < 3) goTo(current + 1); }, 450);
+    });
+  });
+
+  nextBtn.addEventListener('click', () => { if (sel[keys[current]]) goTo(current + 1); });
+  prevBtn.addEventListener('click', () => { if (current > 0) goTo(current - 1); });
+
+  let lastEstimate = null;
+  function renderResult() {
+    const { total, lines } = estimate(sel);
+    lastEstimate = { ...sel, total };
+    const priceEl = document.getElementById('resultPrice');
+    animateNumber(priceEl, total);
+    document.getElementById('resultSummary').textContent =
+      `${SERVICES[sel.service].name} for a ${SIZES[sel.size].name.toLowerCase()} ${PETS[sel.pet].name.toLowerCase()}`;
+    document.getElementById('breakdown').innerHTML =
+      lines.map(([l, v]) => `<div><span>${l}</span><span>${v < 0 ? '−' : ''}$${Math.abs(v)}</span></div>`).join('') +
+      `<div class="total"><span>Estimated total</span><span>$${total}</span></div>`;
+  }
+
+  function animateNumber(el, to) {
+    const start = performance.now(), dur = 900;
+    (function tick(now) {
+      const t = Math.min(1, (now - start) / dur);
+      el.textContent = '$' + Math.round(to * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+
+  document.getElementById('restartQuiz').addEventListener('click', () => {
+    keys.forEach(k => delete sel[k]);
+    document.querySelectorAll('.option').forEach(o => { o.classList.remove('selected'); o.disabled = false; });
+    applyConstraints();
+    goTo(0);
+  });
+
+  document.getElementById('bookFromQuiz').addEventListener('click', () => {
+    setBookingService(lastEstimate.service, lastEstimate.total);
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  updateUI();
+
+  /* ---------- Services "Book" buttons ---------- */
+  document.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => {
+    setBookingService(b.dataset.book, null);
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  }));
+
+  /* ---------- Gallery lightbox ---------- */
+  const lightbox = document.getElementById('lightbox');
+  const lbInner = document.getElementById('lightboxInner');
+  function openLB(item) {
+    document.getElementById('lbEmoji').textContent = item.dataset.emoji;
+    document.getElementById('lbCaption').textContent = item.dataset.caption;
+    lbInner.style.background = getComputedStyle(item).backgroundImage;
+    lightbox.classList.add('open');
+  }
+  function closeLB() { lightbox.classList.remove('open'); }
+  document.querySelectorAll('.g-item').forEach(item => {
+    item.addEventListener('click', () => openLB(item));
+    item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLB(item); } });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', closeLB);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLB(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+
+  /* ---------- Booking form ---------- */
+  const form = document.getElementById('bookingForm');
+  const dateInput = document.getElementById('date');
+  const chip = document.getElementById('estimateChip');
+  const chipText = document.getElementById('estimateText');
+  let chosenService = null;
+
+  function localISO(d) {
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+  dateInput.min = localISO(tomorrow);
+
+  function setBookingService(key, total) {
+    chosenService = { key, total };
+    chipText.textContent = total
+      ? `Selected: ${SERVICES[key].name} · Estimate $${total}`
+      : `Selected: ${SERVICES[key].name} · from $${SERVICES[key].base}`;
+    chip.classList.remove('show'); void chip.offsetWidth; chip.classList.add('show');
+  }
+  document.getElementById('clearEstimate').addEventListener('click', () => { chosenService = null; chip.classList.remove('show'); });
+
+  const validators = {
+    petName: v => v.trim().length > 0,
+    ownerName: v => v.trim().length > 1,
+    phone: v => v.replace(/\D/g, '').length >= 10,
+    date: v => {
+      if (!v || v < dateInput.min) return false;
+      const day = new Date(v + 'T12:00:00').getDay();
+      return day !== 0 && day !== 1; // closed Sunday & Monday
+    }
+  };
+
+  function validateField(input) {
+    const ok = validators[input.name](input.value);
+    input.closest('.field').classList.toggle('invalid', !ok);
+    return ok;
+  }
+
+  Object.keys(validators).forEach(name => {
+    const input = form.elements[name];
+    input.addEventListener('blur', () => { if (input.value) validateField(input); });
+    input.addEventListener('input', () => { if (input.closest('.field').classList.contains('invalid')) validateField(input); });
+  });
+
+  // Light phone formatting
+  form.elements.phone.addEventListener('input', e => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, 10);
+    if (d.length === 10) e.target.value = `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const inputs = Object.keys(validators).map(n => form.elements[n]);
+    const results = inputs.map(validateField);
+    const firstBad = inputs[results.indexOf(false)];
+    if (firstBad) { firstBad.focus(); return; }
+
+    const data = Object.fromEntries(new FormData(form));
+    const dateStr = new Date(data.date + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    const svc = chosenService ? ` for a <strong>${SERVICES[chosenService.key].name}</strong>` : '';
+    const safe = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    document.getElementById('successMsg').innerHTML =
+      `Thanks, ${safe(data.ownerName.trim())}! We've received <strong>${safe(data.petName.trim())}</strong>'s request${svc} on <strong>${dateStr}</strong>. We'll call ${safe(data.phone)} shortly to confirm.`;
+
+    // Save locally so the request persists on this device
+    try {
+      const all = JSON.parse(localStorage.getItem('mindfulPawsBookings') || '[]');
+      all.push({ ...data, service: chosenService && chosenService.key, created: new Date().toISOString() });
+      localStorage.setItem('mindfulPawsBookings', JSON.stringify(all));
+    } catch (_) { /* storage unavailable */ }
+
+    document.getElementById('success').classList.add('show');
+  });
+
+  document.getElementById('newBooking').addEventListener('click', () => {
+    form.reset();
+    form.querySelectorAll('.field').forEach(f => f.classList.remove('invalid'));
+    chosenService = null; chip.classList.remove('show');
+    document.getElementById('success').classList.remove('show');
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

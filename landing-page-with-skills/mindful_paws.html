@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindful Paws — Boutique pet grooming</title>
+<meta name="description" content="Mindful Paws is a boutique pet grooming salon. Where grooming meets calm.">
+<style>
+  :root {
+    /* Palette: bath water, lather and a rubber-duck highlight */
+    --lather: #F2F5F7;      /* page background, cool soap-white */
+    --mist: #E3EBEF;        /* quiet surfaces */
+    --tidepool: #1E4752;    /* ink and primary */
+    --slate: #557079;       /* secondary text */
+    --lilac: #C8C1E8;       /* lavender calm, accent surfaces */
+    --duck: #F3CF5E;        /* sparing highlight */
+    --white: #FFFFFF;
+    --error: #A3343A;
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+    --sans: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+    /* Type scale, ratio ~1.25 */
+    --step--1: 0.85rem;
+    --step-0: 1.0625rem;
+    --step-1: 1.33rem;
+    --step-2: 1.66rem;
+    --step-3: 2.07rem;
+    --step-4: clamp(2.4rem, 5vw, 3.2rem);
+    --step-5: clamp(3rem, 8vw, 5.6rem);
+
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --max: 72rem;
+    --ease: cubic-bezier(.22, .8, .3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--lather);
+    color: var(--tidepool);
+    font-family: var(--sans);
+    font-size: var(--step-0);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 3px solid var(--tidepool);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .wrap { width: min(var(--max), 100% - var(--gutter) * 2); margin-inline: auto; }
+  .skip {
+    position: absolute; left: 1rem; top: -4rem;
+    background: var(--tidepool); color: var(--white);
+    padding: .6rem 1rem; border-radius: 8px; z-index: 10;
+  }
+  .skip:focus { top: 1rem; }
+
+  /* ---------- Header ---------- */
+  .site-header { padding-block: 1.4rem; }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--serif); font-size: var(--step-1); font-weight: 600; }
+  .brand svg { width: 30px; height: 30px; }
+  .nav { display: flex; gap: clamp(.9rem, 2.5vw, 2rem); align-items: center; }
+  .nav a { text-decoration: none; color: var(--slate); font-size: var(--step--1); }
+  .nav a:hover { color: var(--tidepool); }
+  .nav .nav-cta {
+    color: var(--tidepool); background: var(--duck);
+    padding: .5rem 1rem; border-radius: 999px; font-weight: 600;
+  }
+  @media (max-width: 640px) { .nav a:not(.nav-cta) { display: none; } }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    font: inherit; font-weight: 600;
+    padding: .85rem 1.5rem; border-radius: 999px; border: 2px solid var(--tidepool);
+    background: var(--tidepool); color: var(--white);
+    cursor: pointer; text-decoration: none;
+    transition: background .25s var(--ease), color .25s var(--ease), transform .25s var(--ease);
+  }
+  .btn:hover { background: #163840; }
+  .btn:active { transform: scale(.98); }
+  .btn-quiet { background: transparent; color: var(--tidepool); }
+  .btn-quiet:hover { background: var(--mist); }
+  .btn[disabled] { opacity: .4; cursor: not-allowed; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-block: clamp(2rem, 6vw, 5rem) clamp(4rem, 9vw, 7rem); }
+  .hero .wrap {
+    display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(2rem, 5vw, 4rem);
+  }
+  .hero h1 {
+    font-size: var(--step-5);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  .hero h1 span { display: block; }
+  .hero h1 .indent { padding-left: 1.1em; color: var(--slate); }
+  .hero-lede { max-width: 34ch; margin-top: 1.8rem; font-size: var(--step-1); line-height: 1.45; color: var(--slate); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.2rem; }
+
+  /* The breathing circle: the page's one moment of ambient motion */
+  .breath {
+    position: relative; aspect-ratio: 1; width: 100%; max-width: 26rem; justify-self: center;
+    display: grid; place-items: center;
+  }
+  .breath .ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #DCD7F2 0%, var(--lilac) 55%, #B4AEDB 100%);
+    animation: breathe 10s ease-in-out infinite;
+  }
+  .breath .ring.outer {
+    background: none; border: 1.5px solid var(--lilac);
+    animation: breathe-outer 10s ease-in-out infinite;
+  }
+  .breath .cue {
+    position: relative; font-family: var(--serif); font-style: italic; font-size: var(--step-2);
+    color: var(--tidepool); text-align: center; line-height: 1.2;
+  }
+  .breath .cue small { display: block; font-family: var(--sans); font-style: normal; font-size: var(--step--1); color: var(--slate); margin-top: .4rem; }
+  @keyframes breathe {
+    0%, 100% { transform: scale(.72); }
+    45%, 55% { transform: scale(.92); }
+  }
+  @keyframes breathe-outer {
+    0%, 100% { transform: scale(.8); opacity: .2; }
+    45%, 55% { transform: scale(1); opacity: 1; }
+  }
+
+  @media (max-width: 820px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .breath { max-width: 17rem; order: -1; }
+  }
+
+  /* ---------- Sections ---------- */
+  .section { padding-block: clamp(4rem, 9vw, 7rem); }
+  .section-head { max-width: 40rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .section-head h2 { font-size: var(--step-4); font-weight: 500; letter-spacing: -0.02em; }
+  .section-head p { margin-top: 1rem; color: var(--slate); max-width: 52ch; }
+
+  /* ---------- Quiz ---------- */
+  .quiz-section { background: var(--tidepool); color: var(--lather); }
+  .quiz-section .section-head p { color: #B8CDD3; }
+  .quiz-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  @media (max-width: 860px) { .quiz-layout { grid-template-columns: 1fr; } }
+
+  .quiz {
+    background: var(--lather); color: var(--tidepool);
+    border-radius: 28px; padding: clamp(1.5rem, 4vw, 2.5rem);
+    min-height: 26rem; display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .progress { display: flex; gap: .4rem; margin-bottom: 1.6rem; }
+  .progress span {
+    flex: 1; height: 6px; border-radius: 99px; background: var(--mist);
+    position: relative; overflow: hidden;
+  }
+  .progress span::after {
+    content: ""; position: absolute; inset: 0; background: var(--tidepool);
+    transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease);
+  }
+  .progress span.done::after { transform: scaleX(1); }
+  .step-count { font-size: var(--step--1); color: var(--slate); margin-bottom: .4rem; }
+
+  .stage { position: relative; flex: 1; }
+  .step {
+    border: 0; margin: 0; padding: 0; min-width: 0;
+    transition: opacity .35s var(--ease), transform .35s var(--ease);
+  }
+  .step[hidden] { display: none; }
+  .step.leaving { opacity: 0; transform: translateX(-24px); }
+  .step.entering { opacity: 0; transform: translateX(24px); }
+  .step.entering.back, .step.leaving.back { transform: translateX(24px); }
+  .step.entering.back { transform: translateX(-24px); }
+  .step legend { font-family: var(--serif); font-size: var(--step-3); line-height: 1.15; margin-bottom: 1.4rem; padding: 0; }
+
+  .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .75rem; }
+  .option { position: relative; }
+  .option input { position: absolute; opacity: 0; pointer-events: none; }
+  .option label {
+    display: flex; flex-direction: column; gap: .2rem; height: 100%;
+    padding: 1rem 1.1rem; border-radius: 18px;
+    background: var(--white); border: 2px solid var(--mist);
+    cursor: pointer;
+    transition: border-color .2s var(--ease), background .2s var(--ease);
+  }
+  .option label:hover { border-color: var(--lilac); }
+  .option .opt-title { font-weight: 700; }
+  .option .opt-note { font-size: var(--step--1); color: var(--slate); }
+  .option input:checked + label { border-color: var(--tidepool); background: #EEEBFA; }
+  .option input:focus-visible + label { outline: 3px solid var(--tidepool); outline-offset: 3px; }
+
+  .quiz-nav { display: flex; justify-content: space-between; gap: .8rem; margin-top: 1.8rem; }
+
+  .estimate { text-align: left; }
+  .estimate .est-label { color: var(--slate); }
+  .estimate .est-price {
+    font-family: var(--serif); font-size: clamp(3.5rem, 9vw, 5.5rem); line-height: 1; margin: .4rem 0 1.2rem;
+    letter-spacing: -0.03em;
+  }
+  .breakdown { list-style: none; padding: 0; margin: 0 0 1.6rem; border-top: 1px solid var(--mist); }
+  .breakdown li { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--mist); font-size: var(--step--1); }
+  .breakdown li span:last-child { font-variant-numeric: tabular-nums; }
+  .est-fine { font-size: var(--step--1); color: var(--slate); margin-bottom: 1.4rem; max-width: 46ch; }
+  .est-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+  /* ---------- Services ---------- */
+  .services { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 6vw, 5rem); }
+  @media (max-width: 760px) { .services { grid-template-columns: 1fr; } }
+  .service { padding: 1.8rem 0; border-top: 1.5px solid #C9D6DB; display: grid; grid-template-columns: 1fr auto; gap: .3rem 1.5rem; }
+  .service h3 { font-size: var(--step-2); font-weight: 500; }
+  .service .price { font-family: var(--serif); font-size: var(--step-2); font-variant-numeric: lining-nums; }
+  .service p { grid-column: 1 / -1; color: var(--slate); max-width: 46ch; }
+  .service .meta { grid-column: 1 / -1; font-size: var(--step--1); color: var(--slate); margin-top: .5rem; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  .service .meta b { color: var(--tidepool); font-weight: 600; }
+
+  /* ---------- Gallery ---------- */
+  .gallery-section { background: var(--mist); }
+  .gallery {
+    display: grid; gap: 1rem;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: clamp(7rem, 14vw, 11rem);
+  }
+  .shot { margin: 0; position: relative; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+  .shot .ph {
+    position: absolute; inset: 0; display: grid; place-items: center;
+  }
+  .shot .ph svg { width: 34%; max-width: 90px; opacity: .45; }
+  .shot figcaption {
+    position: relative; margin: .8rem; align-self: flex-start;
+    background: rgba(255,255,255,.88); padding: .35rem .8rem; border-radius: 99px;
+    font-size: var(--step--1);
+  }
+  .shot:nth-child(1) { grid-column: span 3; grid-row: span 2; }
+  .shot:nth-child(1) .ph { background: var(--lilac); }
+  .shot:nth-child(2) { grid-column: span 3; }
+  .shot:nth-child(2) .ph { background: #BFD5DB; }
+  .shot:nth-child(3) { grid-column: span 2; }
+  .shot:nth-child(3) .ph { background: #F6E3A6; }
+  .shot:nth-child(4) { grid-column: span 1; }
+  .shot:nth-child(4) .ph { background: var(--white); }
+  .shot:nth-child(4) figcaption { background: var(--mist); }
+  .shot:nth-child(5) { grid-column: span 2; }
+  .shot:nth-child(5) .ph { background: #A9C2C9; }
+  .shot:nth-child(6) { grid-column: span 4; }
+  .shot:nth-child(6) .ph { background: #DCD7F2; }
+  @media (max-width: 700px) {
+    .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 9rem; }
+    .gallery .shot:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+    .gallery .shot:nth-child(1), .gallery .shot:nth-child(6) { grid-column: span 2; }
+    .gallery .shot:nth-child(1) { grid-row: span 2; }
+  }
+
+  /* ---------- Booking ---------- */
+  .booking-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  @media (max-width: 860px) { .booking-layout { grid-template-columns: 1fr; } }
+  .visit-notes { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: 1rem; color: var(--slate); }
+  .visit-notes li { padding-left: 1.4rem; position: relative; max-width: 40ch; }
+  .visit-notes li::before { content: ""; position: absolute; left: 0; top: .55em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--lilac); }
+
+  .form-card { background: var(--white); border-radius: 28px; padding: clamp(1.5rem, 4vw, 2.5rem); position: relative; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 1rem; }
+  .field { display: flex; flex-direction: column; gap: .35rem; }
+  .field.full { grid-column: 1 / -1; }
+  @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+  .field label { font-weight: 600; font-size: var(--step--1); }
+  .field .hint { font-weight: 400; color: var(--slate); }
+  .field input, .field select {
+    font: inherit; color: var(--tidepool);
+    padding: .8rem 1rem; border-radius: 14px;
+    border: 2px solid var(--mist); background: var(--lather);
+    transition: border-color .2s var(--ease), background .2s var(--ease);
+    width: 100%;
+  }
+  .field input:hover, .field select:hover { border-color: #C9D6DB; }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--tidepool); background: var(--white); }
+  .field.invalid input, .field.invalid select { border-color: var(--error); }
+  .field .err { color: var(--error); font-size: var(--step--1); min-height: 0; display: none; }
+  .field.invalid .err { display: block; }
+  .form-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 1.6rem; }
+  .form-foot p { font-size: var(--step--1); color: var(--slate); max-width: 32ch; }
+  .prefill-note {
+    display: none; background: #EEEBFA; border-radius: 14px; padding: .8rem 1rem; margin-bottom: 1.4rem; font-size: var(--step--1);
+  }
+  .prefill-note.show { display: block; animation: settle .5s var(--ease); }
+
+  .confirm { display: none; text-align: left; padding-block: 1rem; }
+  .confirm.show { display: block; animation: settle .6s var(--ease); }
+  .confirm h3 { font-size: var(--step-3); margin: 1rem 0 .8rem; }
+  .confirm p { color: var(--slate); max-width: 44ch; }
+  .confirm .check { width: 56px; height: 56px; }
+  .confirm .check circle { fill: var(--lilac); }
+  .confirm .check path { fill: none; stroke: var(--tidepool); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw .6s .25s var(--ease) forwards; }
+  .confirm .btn { margin-top: 1.6rem; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes settle { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Footer ---------- */
+  .site-footer { padding-block: 3rem; border-top: 1.5px solid #C9D6DB; color: var(--slate); font-size: var(--step--1); }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; }
+  .site-footer strong { color: var(--tidepool); font-family: var(--serif); font-size: var(--step-1); font-weight: 600; display: block; margin-bottom: .3rem; }
+
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .breath .ring { transform: scale(.85); }
+    .breath .ring.outer { transform: scale(.95); opacity: .6; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="paw" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="42" rx="14" ry="12" fill="currentColor"/>
+    <ellipse cx="14" cy="27" rx="6" ry="8" fill="currentColor"/>
+    <ellipse cx="25" cy="16" rx="6" ry="8.5" fill="currentColor"/>
+    <ellipse cx="39" cy="16" rx="6" ry="8.5" fill="currentColor"/>
+    <ellipse cx="50" cy="27" rx="6" ry="8" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Mindful Paws, back to top">
+      <svg aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#C8C1E8"/><use href="#paw" x="14" y="14" width="36" height="36" style="color:#1E4752"/></svg>
+      Mindful Paws
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#estimate">Price estimate</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a class="nav-cta" href="#book">Book a visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title"><span>Where grooming</span><span class="indent">meets calm</span></h1>
+        <p class="hero-lede">A quiet, one-pet-at-a-time salon. No cages, no rushing, no barking waiting room. Just warm water, soft hands and time to settle.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#estimate">Get a price estimate</a>
+          <a class="btn btn-quiet" href="#book">Book a visit</a>
+        </div>
+      </div>
+      <div class="breath" aria-hidden="true">
+        <div class="ring outer"></div>
+        <div class="ring"></div>
+        <p class="cue">Breathe in,<br>breathe out<small>Every visit starts here</small></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="section quiz-section" id="estimate" aria-labelledby="quiz-title">
+    <div class="wrap quiz-layout">
+      <div class="section-head">
+        <h2 id="quiz-title">What will your visit cost?</h2>
+        <p>Answer three quick questions and we'll estimate the price. Your answers carry straight into the booking form.</p>
+      </div>
+
+      <div class="quiz" id="quiz">
+        <div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="step-count" id="step-count" aria-live="polite">Question 1 of 3</p>
+
+        <form class="stage" id="quiz-form" novalidate>
+          <fieldset class="step" data-step="0">
+            <legend>Who's coming in?</legend>
+            <div class="options">
+              <div class="option"><input type="radio" name="pet" id="pet-dog" value="dog"><label for="pet-dog"><span class="opt-title">Dog</span><span class="opt-note">Any breed, any coat</span></label></div>
+              <div class="option"><input type="radio" name="pet" id="pet-cat" value="cat"><label for="pet-cat"><span class="opt-title">Cat</span><span class="opt-note">Handled by our feline specialist</span></label></div>
+              <div class="option"><input type="radio" name="pet" id="pet-small" value="small"><label for="pet-small"><span class="opt-title">Rabbit or small pet</span><span class="opt-note">Gentle, short sessions</span></label></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="1" hidden>
+            <legend>How big are they?</legend>
+            <div class="options">
+              <div class="option"><input type="radio" name="size" id="size-s" value="small"><label for="size-s"><span class="opt-title">Small</span><span class="opt-note">Under 20 lb</span></label></div>
+              <div class="option"><input type="radio" name="size" id="size-m" value="medium"><label for="size-m"><span class="opt-title">Medium</span><span class="opt-note">20 to 50 lb</span></label></div>
+              <div class="option"><input type="radio" name="size" id="size-l" value="large"><label for="size-l"><span class="opt-title">Large</span><span class="opt-note">50 to 90 lb</span></label></div>
+              <div class="option"><input type="radio" name="size" id="size-xl" value="giant"><label for="size-xl"><span class="opt-title">Giant</span><span class="opt-note">Over 90 lb</span></label></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="2" hidden>
+            <legend>Which service?</legend>
+            <div class="options" id="service-options"></div>
+          </fieldset>
+
+          <div class="step estimate" data-step="3" hidden tabindex="-1" id="estimate-result">
+            <p class="est-label" id="est-summary"></p>
+            <p class="est-price" id="est-price"></p>
+            <ul class="breakdown" id="est-breakdown"></ul>
+            <p class="est-fine">Final price is confirmed at drop-off once we've met your pet. Heavily matted coats may need extra time.</p>
+            <div class="est-actions">
+              <button type="button" class="btn" id="est-book">Book this visit</button>
+              <button type="button" class="btn btn-quiet" id="est-restart">Start over</button>
+            </div>
+          </div>
+
+          <div class="quiz-nav" id="quiz-nav">
+            <button type="button" class="btn btn-quiet" id="quiz-back" disabled>Back</button>
+            <button type="button" class="btn" id="quiz-next" disabled>Next</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-title">Services</h2>
+        <p>Prices are for small pets. Larger pets take longer, so the price scales with size. The estimate above does the math for you.</p>
+      </div>
+      <ul class="services">
+        <li class="service">
+          <h3>Bath &amp; Brush</h3><span class="price">$45</span>
+          <p>Warm oatmeal bath, blow-dry on low, a thorough brush-out, ear clean and nail trim.</p>
+          <div class="meta"><span><b>About 1 hour</b></span><span>Good every 4 to 6 weeks</span></div>
+        </li>
+        <li class="service">
+          <h3>Full Groom</h3><span class="price">$75</span>
+          <p>Everything in Bath &amp; Brush, plus a breed-appropriate haircut and a tidy around the face, feet and sanitary areas.</p>
+          <div class="meta"><span><b>About 2 hours</b></span><span>Good every 6 to 8 weeks</span></div>
+        </li>
+        <li class="service">
+          <h3>Spa Day</h3><span class="price">$120</span>
+          <p>A Full Groom with a slow pace: paw balm, a hydrating coat mask, teeth brushing and a lavender rinse to finish.</p>
+          <div class="meta"><span><b>About 3 hours</b></span><span>Includes quiet rest breaks</span></div>
+        </li>
+        <li class="service">
+          <h3>Puppy First Groom</h3><span class="price">$55</span>
+          <p>A gentle introduction for puppies under six months. Short bath, face and feet tidy, lots of treats and no pressure.</p>
+          <div class="meta"><span><b>About 45 minutes</b></span><span>Dogs only</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="gallery-title">Fresh from the salon</h2>
+        <p>A few regulars, photographed (with permission) after their visit.</p>
+      </div>
+      <div class="gallery">
+        <figure class="shot"><div class="ph" role="img" aria-label="Photo placeholder"><svg style="color:#1E4752"><use href="#paw"/></svg></div><figcaption>Biscuit, after a Spa Day</figcaption></figure>
+        <figure class="shot"><div class="ph" role="img" aria-label="Photo placeholder"><svg style="color:#1E4752"><use href="#paw"/></svg></div><figcaption>Juniper's first groom</figcaption></figure>
+        <figure class="shot"><div class="ph" role="img" aria-label="Photo placeholder"><svg style="color:#1E4752"><use href="#paw"/></svg></div><figcaption>Miso, Bath &amp; Brush</figcaption></figure>
+        <figure class="shot"><div class="ph" role="img" aria-label="Photo placeholder"><svg style="color:#1E4752"><use href="#paw"/></svg></div><figcaption>Pip</figcaption></figure>
+        <figure class="shot"><div class="ph" role="img" aria-label="Photo placeholder"><svg style="color:#1E4752"><use href="#paw"/></svg></div><figcaption>Otis, Full Groom</figcaption></figure>
+        <figure class="shot"><div class="ph" role="img" aria-label="Photo placeholder"><svg style="color:#1E4752"><use href="#paw"/></svg></div><figcaption>Clover and Maple, sister day</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section class="section" id="book" aria-labelledby="book-title">
+    <div class="wrap booking-layout">
+      <div class="section-head">
+        <h2 id="book-title">Book a visit</h2>
+        <p>Send us a request and we'll call within one business day to confirm a time.</p>
+        <ul class="visit-notes">
+          <li>One pet in the salon at a time, so there's no waiting-room stress.</li>
+          <li>Drop-off and pick-up are booked in 15-minute windows.</li>
+          <li>Open Tuesday to Saturday, 9am to 5pm.</li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <form id="booking-form" novalidate>
+          <p class="prefill-note" id="prefill-note" aria-live="polite"></p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-pet">Pet's name</label>
+              <input id="f-pet" name="petName" type="text" autocomplete="off" required>
+              <span class="err" id="f-pet-err">Enter your pet's name.</span>
+            </div>
+            <div class="field">
+              <label for="f-owner">Your name</label>
+              <input id="f-owner" name="ownerName" type="text" autocomplete="name" required>
+              <span class="err" id="f-owner-err">Enter your name.</span>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 123-4567" required>
+              <span class="err" id="f-phone-err">Enter a phone number with at least 10 digits.</span>
+            </div>
+            <div class="field">
+              <label for="f-date">Preferred date</label>
+              <input id="f-date" name="date" type="date" required>
+              <span class="err" id="f-date-err">Choose a date from tomorrow onward, Tuesday to Saturday.</span>
+            </div>
+            <div class="field full">
+              <label for="f-service">Service <span class="hint">(optional)</span></label>
+              <select id="f-service" name="service">
+                <option value="">Not sure yet</option>
+                <option>Bath &amp; Brush</option>
+                <option>Full Groom</option>
+                <option>Spa Day</option>
+                <option>Puppy First Groom</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-foot">
+            <p>We only use your number to confirm this appointment.</p>
+            <button type="submit" class="btn">Request appointment</button>
+          </div>
+        </form>
+
+        <div class="confirm" id="confirm" tabindex="-1" aria-live="polite">
+          <svg class="check" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28"/><path d="M17 29l7 7 15-16"/></svg>
+          <h3 id="confirm-title">Appointment requested</h3>
+          <p id="confirm-text"></p>
+          <button type="button" class="btn btn-quiet" id="confirm-again">Request another appointment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><strong>Mindful Paws</strong>Boutique pet grooming</div>
+    <div>Tuesday to Saturday, 9am to 5pm<br>Call (555) 014-2290</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- Pricing data ----------
+  var SERVICES = {
+    bath:  { name: "Bath & Brush",      price: 45,  note: "Bath, brush-out, nails" },
+    full:  { name: "Full Groom",        price: 75,  note: "Bath plus haircut" },
+    spa:   { name: "Spa Day",           price: 120, note: "Full groom, slow and pampered" },
+    puppy: { name: "Puppy First Groom", price: 55,  note: "Under six months" }
+  };
+  var SIZES = {
+    small:  { label: "Small",  mult: 1,   add: 0 },
+    medium: { label: "Medium", mult: 1.2, add: 0 },
+    large:  { label: "Large",  mult: 1.4, add: 0 },
+    giant:  { label: "Giant",  mult: 1.6, add: 0 }
+  };
+  var PETS = {
+    dog:   { label: "dog",   adj: 0,   adjLabel: "" },
+    cat:   { label: "cat",   adj: 15,  adjLabel: "Feline specialist" },
+    small: { label: "small pet", adj: -10, adjLabel: "Small-pet session" }
+  };
+
+  // ---------- Quiz ----------
+  var form = document.getElementById("quiz-form");
+  var steps = Array.prototype.slice.call(form.querySelectorAll(".step"));
+  var bars = document.querySelectorAll(".progress span");
+  var stepCount = document.getElementById("step-count");
+  var nextBtn = document.getElementById("quiz-next");
+  var backBtn = document.getElementById("quiz-back");
+  var nav = document.getElementById("quiz-nav");
+  var serviceOptions = document.getElementById("service-options");
+  var current = 0;
+  var answers = { pet: null, size: null, service: null };
+  var animating = false;
+
+  function renderServiceOptions() {
+    var keys = Object.keys(SERVICES).filter(function (k) {
+      return !(k === "puppy" && answers.pet !== "dog");
+    });
+    if (answers.service && keys.indexOf(answers.service) === -1) answers.service = null;
+    serviceOptions.innerHTML = keys.map(function (k) {
+      var s = SERVICES[k];
+      var checked = answers.service === k ? " checked" : "";
+      return '<div class="option"><input type="radio" name="service" id="svc-' + k + '" value="' + k + '"' + checked + '>' +
+        '<label for="svc-' + k + '"><span class="opt-title">' + s.name + '</span><span class="opt-note">' + s.note + ', from $' + s.price + '</span></label></div>';
+    }).join("");
+  }
+
+  function updateChrome() {
+    bars.forEach(function (b, i) { b.classList.toggle("done", i < current || current === 3); });
+    if (current < 3) {
+      stepCount.textContent = "Question " + (current + 1) + " of 3";
+      nav.hidden = false;
+      backBtn.disabled = current === 0;
+      var key = ["pet", "size", "service"][current];
+      nextBtn.disabled = !answers[key];
+      nextBtn.textContent = current === 2 ? "See my estimate" : "Next";
+    } else {
+      stepCount.textContent = "Your estimate";
+      nav.hidden = true;
+    }
+  }
+
+  function goTo(index, backwards) {
+    if (animating || index === current) return;
+    var from = steps[current];
+    var to = steps[index];
+    if (index === 2) renderServiceOptions();
+    if (index === 3) renderEstimate();
+
+    function swap() {
+      from.hidden = true;
+      from.classList.remove("leaving", "back");
+      to.hidden = false;
+      current = index;
+      updateChrome();
+      if (reduceMotion) { finish(); return; }
+      to.classList.add("entering");
+      if (backwards) to.classList.add("back");
+      to.getBoundingClientRect(); // force reflow so the transition runs
+      requestAnimationFrame(function () {
+        to.classList.remove("entering", "back");
+        setTimeout(finish, 350);
+      });
+    }
+    function finish() {
+      animating = false;
+      var focusTarget = index === 3 ? to : to.querySelector("input:checked") || to.querySelector("input");
+      if (focusTarget) focusTarget.focus({ preventScroll: true });
+    }
+
+    animating = true;
+    if (reduceMotion) { swap(); return; }
+    from.classList.add("leaving");
+    if (backwards) from.classList.add("back");
+    setTimeout(swap, 300);
+  }
+
+  form.addEventListener("change", function (e) {
+    if (e.target.type !== "radio") return;
+    answers[e.target.name] = e.target.value;
+    if (e.target.name === "pet") renderServiceOptions();
+    updateChrome();
+  });
+
+  // Double-click / Enter on an option to advance quickly
+  form.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.type === "radio") {
+      e.preventDefault();
+      if (!nextBtn.disabled) nextBtn.click();
+    }
+  });
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+
+  nextBtn.addEventListener("click", function () { if (current < 3) goTo(current + 1, false); });
+  backBtn.addEventListener("click", function () { if (current > 0) goTo(current - 1, true); });
+
+  function money(n) { return "$" + Math.round(n); }
+
+  var lastEstimate = null;
+  function renderEstimate() {
+    var pet = PETS[answers.pet], size = SIZES[answers.size], svc = SERVICES[answers.service];
+    var base = svc.price;
+    var sized = base * size.mult;
+    var total = Math.max(25, Math.round((sized + pet.adj) / 5) * 5);
+    lastEstimate = { service: svc.name, total: total, pet: pet.label, size: size.label };
+
+    document.getElementById("est-summary").textContent =
+      svc.name + " for a " + size.label.toLowerCase() + " " + pet.label;
+    document.getElementById("est-price").textContent = "About " + money(total);
+
+    var rows = [[svc.name, money(base)]];
+    if (size.mult !== 1) rows.push([size.label + " size (×" + size.mult + ")", "+" + money(sized - base)]);
+    if (pet.adj) rows.push([pet.adjLabel, (pet.adj > 0 ? "+" : "−") + money(Math.abs(pet.adj))]);
+    rows.push(["Estimated total", money(total)]);
+    document.getElementById("est-breakdown").innerHTML = rows.map(function (r, i) {
+      var strong = i === rows.length - 1;
+      return "<li>" + (strong ? "<strong>" + r[0] + "</strong>" : "<span>" + r[0] + "</span>") +
+        "<span>" + (strong ? "<strong>" + r[1] + "</strong>" : r[1]) + "</span></li>";
+    }).join("");
+  }
+
+  document.getElementById("est-restart").addEventListener("click", function () {
+    answers = { pet: null, size: null, service: null };
+    form.querySelectorAll("input[type=radio]").forEach(function (r) { r.checked = false; });
+    goTo(0, true);
+  });
+
+  document.getElementById("est-book").addEventListener("click", function () {
+    if (!lastEstimate) return;
+    var select = document.getElementById("f-service");
+    select.value = lastEstimate.service;
+    var note = document.getElementById("prefill-note");
+    note.textContent = "Added from your estimate: " + lastEstimate.service + " for a " +
+      lastEstimate.size.toLowerCase() + " " + lastEstimate.pet + ", about $" + lastEstimate.total + ".";
+    note.classList.add("show");
+    showForm();
+    document.getElementById("book").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    setTimeout(function () { document.getElementById("f-pet").focus({ preventScroll: true }); }, reduceMotion ? 0 : 600);
+  });
+
+  updateChrome();
+
+  // ---------- Booking form ----------
+  var booking = document.getElementById("booking-form");
+  var confirmBox = document.getElementById("confirm");
+  var dateInput = document.getElementById("f-date");
+
+  function isoDate(d) {
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+  var tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  dateInput.min = isoDate(tomorrow);
+
+  var validators = {
+    "f-pet": function (v) { return v.trim().length > 0; },
+    "f-owner": function (v) { return v.trim().length > 0; },
+    "f-phone": function (v) { return v.replace(/\D/g, "").length >= 10; },
+    "f-date": function (v) {
+      if (!v) return false;
+      var parts = v.split("-").map(Number);
+      var d = new Date(parts[0], parts[1] - 1, parts[2]);
+      var day = d.getDay(); // 0 Sun, 1 Mon
+      return v >= dateInput.min && day !== 0 && day !== 1;
+    }
+  };
+
+  function validateField(id) {
+    var input = document.getElementById(id);
+    var ok = validators[id](input.value);
+    var field = input.closest(".field");
+    field.classList.toggle("invalid", !ok);
+    input.setAttribute("aria-invalid", ok ? "false" : "true");
+    if (!ok) input.setAttribute("aria-describedby", id + "-err");
+    else input.removeAttribute("aria-describedby");
+    return ok;
+  }
+
+  Object.keys(validators).forEach(function (id) {
+    var input = document.getElementById(id);
+    input.addEventListener("blur", function () { if (input.value) validateField(id); });
+    input.addEventListener("input", function () {
+      if (input.closest(".field").classList.contains("invalid")) validateField(id);
+    });
+  });
+
+  booking.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    Object.keys(validators).forEach(function (id) {
+      if (!validateField(id) && !firstBad) firstBad = id;
+    });
+    if (firstBad) { document.getElementById(firstBad).focus(); return; }
+
+    var data = new FormData(booking);
+    var d = data.get("date").split("-").map(Number);
+    var when = new Date(d[0], d[1] - 1, d[2]).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+    var service = data.get("service");
+    document.getElementById("confirm-text").textContent =
+      "Thanks, " + data.get("ownerName").trim() + ". We've got " + data.get("petName").trim() +
+      (service ? " down for a " + service : "") + " on " + when +
+      ". We'll call " + data.get("phone").trim() + " within one business day to confirm a time.";
+
+    booking.style.display = "none";
+    confirmBox.classList.add("show");
+    confirmBox.focus({ preventScroll: true });
+  });
+
+  function showForm() {
+    confirmBox.classList.remove("show");
+    booking.style.display = "";
+  }
+
+  document.getElementById("confirm-again").addEventListener("click", function () {
+    booking.reset();
+    document.getElementById("prefill-note").classList.remove("show");
+    booking.querySelectorAll(".field").forEach(function (f) { f.classList.remove("invalid"); });
+    showForm();
+    document.getElementById("f-pet").focus();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sugar &amp; Bloom — Handcrafted cakes for life's sweetest moments</title>
+<meta name="description" content="Sugar & Bloom is a boutique bakery making handcrafted cakes for birthdays, weddings, anniversaries and every sweet moment in between.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf8f3;
+    --cream-2: #f7ede4;
+    --blush: #f3cfd0;
+    --rose: #d9727f;
+    --rose-dark: #b4505e;
+    --cocoa: #3d2622;
+    --cocoa-soft: #6b4f49;
+    --sage: #9bb39a;
+    --gold: #d6a85c;
+    --white: #ffffff;
+    --shadow: 0 18px 40px -18px rgba(61, 38, 34, 0.35);
+    --shadow-sm: 0 6px 18px -8px rgba(61, 38, 34, 0.25);
+    --radius: 22px;
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans: "Nunito Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    font-family: var(--sans);
+    color: var(--cocoa);
+    background: var(--cream);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 8px; }
+
+  .container { width: min(1120px, 92vw); margin: 0 auto; }
+  section { padding: 96px 0; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rose-dark);
+    margin-bottom: 12px;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.15; }
+  h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 14px; }
+  .section-head { text-align: center; max-width: 620px; margin: 0 auto 56px; }
+  .section-head p { color: var(--cocoa-soft); font-size: 1.08rem; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 30px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+  }
+  .btn-primary { background: var(--rose); color: var(--white); box-shadow: 0 10px 24px -10px rgba(217,114,127,.8); }
+  .btn-primary:hover { background: var(--rose-dark); transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: var(--cocoa); border-color: var(--cocoa); }
+  .btn-ghost:hover { background: var(--cocoa); color: var(--cream); transform: translateY(-2px); }
+
+  /* ---------- Header ---------- */
+  header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    transition: background .3s ease, box-shadow .3s ease, padding .3s ease;
+    padding: 22px 0;
+  }
+  header.scrolled { background: rgba(253, 248, 243, .94); backdrop-filter: blur(10px); box-shadow: var(--shadow-sm); padding: 12px 0; }
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .logo span { color: var(--rose); font-style: italic; }
+  .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+  .nav-links a { text-decoration: none; font-weight: 600; position: relative; }
+  .nav-links a:not(.btn)::after {
+    content: ""; position: absolute; left: 0; bottom: -4px; height: 2px; width: 0;
+    background: var(--rose); transition: width .25s ease;
+  }
+  .nav-links a:not(.btn):hover::after { width: 100%; }
+  .nav-links .btn { padding: 10px 22px; }
+  .menu-toggle { display: none; background: none; border: 0; width: 44px; height: 44px; }
+  .menu-toggle span { display: block; height: 2px; width: 24px; background: var(--cocoa); margin: 6px auto; transition: .3s; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 130px 0 80px;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(243, 207, 208, .9), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(155, 179, 154, .35), transparent 40%),
+      var(--cream);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 40px; }
+  .hero h1 {
+    font-size: clamp(3.2rem, 8vw, 6.2rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .hero h1 em { color: var(--rose); font-style: italic; font-weight: 500; }
+  .hero .tagline { font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 2.4vw, 1.7rem); color: var(--cocoa-soft); margin-bottom: 18px; }
+  .hero .intro { max-width: 480px; color: var(--cocoa-soft); margin-bottom: 36px; font-size: 1.05rem; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-badges { display: flex; gap: 28px; margin-top: 46px; flex-wrap: wrap; }
+  .hero-badges div { font-size: .9rem; color: var(--cocoa-soft); }
+  .hero-badges strong { display: block; font-family: var(--serif); font-size: 1.7rem; color: var(--cocoa); }
+
+  .hero-art { position: relative; display: grid; place-items: center; }
+  .hero-art .halo {
+    position: absolute; width: 88%; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle, var(--white) 0%, rgba(255,255,255,.4) 60%, transparent 70%);
+  }
+  .hero-art svg { position: relative; width: min(440px, 100%); filter: drop-shadow(0 30px 30px rgba(61,38,34,.18)); animation: float 6s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+  .petal {
+    position: absolute; width: 14px; height: 14px; border-radius: 80% 0 80% 0;
+    background: var(--blush); opacity: .8; top: -20px;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translate(var(--drift, 60px), 110vh) rotate(540deg); }
+  }
+
+  /* ---------- Quiz ---------- */
+  .quiz-section { background: var(--white); }
+  .quiz-card {
+    max-width: 760px; margin: 0 auto;
+    background: var(--cream);
+    border-radius: 32px;
+    padding: 48px clamp(22px, 5vw, 56px);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    min-height: 470px;
+  }
+  .quiz-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; min-height: 36px; }
+  .quiz-step-label { font-weight: 700; font-size: .9rem; color: var(--cocoa-soft); letter-spacing: .04em; }
+  .quiz-back {
+    background: none; border: 0; color: var(--rose-dark); font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px;
+    transition: background .2s, opacity .2s;
+  }
+  .quiz-back:hover { background: var(--blush); }
+  .quiz-back[hidden] { display: none; }
+  .progress { height: 8px; background: var(--cream-2); border-radius: 999px; overflow: hidden; margin-bottom: 36px; }
+  .progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--blush), var(--rose)); border-radius: inherit; transition: width .5s cubic-bezier(.65,0,.35,1); }
+
+  .quiz-stage { position: relative; }
+  .quiz-panel { animation: slideIn .45s cubic-bezier(.22,1,.36,1) both; }
+  .quiz-panel.leaving { animation: slideOut .28s ease-in both; }
+  .quiz-panel.back-in { animation: slideInBack .45s cubic-bezier(.22,1,.36,1) both; }
+  .quiz-panel.back-out { animation: slideOutBack .28s ease-in both; }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+  @keyframes slideOut { to { opacity: 0; transform: translateX(-40px); } }
+  @keyframes slideInBack { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+  @keyframes slideOutBack { to { opacity: 0; transform: translateX(40px); } }
+
+  .quiz-question { font-family: var(--serif); font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-bottom: 8px; }
+  .quiz-hint { color: var(--cocoa-soft); margin-bottom: 28px; }
+  .options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .option {
+    display: flex; align-items: center; gap: 14px;
+    text-align: left;
+    padding: 18px 20px;
+    background: var(--white);
+    border: 2px solid transparent;
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+    font-weight: 700; font-size: 1.05rem; color: var(--cocoa);
+    transition: transform .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .option .icon {
+    flex: none; width: 46px; height: 46px; border-radius: 14px;
+    display: grid; place-items: center; font-size: 1.4rem;
+    background: var(--cream-2);
+    transition: background .2s;
+  }
+  .option small { display: block; font-weight: 400; font-size: .85rem; color: var(--cocoa-soft); }
+  .option:hover { transform: translateY(-3px); border-color: var(--blush); }
+  .option.selected { border-color: var(--rose); background: #fff5f5; }
+  .option.selected .icon { background: var(--blush); }
+  .options.five .option:last-child { grid-column: 1 / -1; justify-content: center; }
+
+  /* Result */
+  .result { text-align: center; }
+  .result .cake-visual { width: 190px; margin: 0 auto 10px; animation: pop .6s cubic-bezier(.34,1.56,.64,1) both .1s; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  .result h3 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 6px 0 10px; }
+  .result .why { color: var(--cocoa-soft); max-width: 520px; margin: 0 auto 22px; }
+  .result-details {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 30px;
+  }
+  .chip {
+    background: var(--white); border-radius: 999px; padding: 8px 16px; font-size: .9rem; font-weight: 600;
+    box-shadow: var(--shadow-sm);
+  }
+  .chip b { color: var(--rose-dark); }
+  .result-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+  .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .confetti i {
+    position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px;
+    animation: confetti 1.8s ease-out forwards;
+  }
+  @keyframes confetti {
+    to { transform: translate(var(--x), 520px) rotate(var(--r)); opacity: 0; }
+  }
+
+  /* ---------- Menu ---------- */
+  .menu-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+  .filter {
+    border: 2px solid var(--cream-2); background: var(--white); color: var(--cocoa);
+    padding: 9px 20px; border-radius: 999px; font-weight: 700; font-size: .92rem;
+    transition: .2s;
+  }
+  .filter:hover { border-color: var(--blush); }
+  .filter.active { background: var(--cocoa); color: var(--cream); border-color: var(--cocoa); }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .cake-card {
+    background: var(--white); border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column;
+    transition: transform .3s ease, box-shadow .3s ease, opacity .3s ease;
+  }
+  .cake-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .cake-card.hide { display: none; }
+  .cake-card.highlight { outline: 3px solid var(--rose); outline-offset: 4px; }
+  .cake-art { padding: 28px 40px 12px; display: grid; place-items: center; position: relative; }
+  .cake-art svg { width: 170px; transition: transform .4s ease; }
+  .cake-card:hover .cake-art svg { transform: scale(1.06) rotate(-2deg); }
+  .cake-tag {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--white); padding: 4px 12px; border-radius: 999px;
+    font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    box-shadow: var(--shadow-sm);
+  }
+  .cake-body { padding: 8px 26px 26px; display: flex; flex-direction: column; flex: 1; }
+  .cake-body h3 { font-size: 1.4rem; margin-bottom: 6px; }
+  .cake-body p { color: var(--cocoa-soft); font-size: .95rem; flex: 1; }
+  .cake-meta { font-size: .82rem; color: var(--cocoa-soft); margin: 12px 0 16px; }
+  .cake-foot { display: flex; align-items: center; justify-content: space-between; }
+  .price { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; }
+  .price small { font-family: var(--sans); font-size: .78rem; font-weight: 600; color: var(--cocoa-soft); display: block; line-height: 1; }
+  .order-link {
+    background: var(--cream-2); border: 0; color: var(--cocoa); font-weight: 700;
+    padding: 10px 18px; border-radius: 999px; transition: .2s;
+  }
+  .order-link:hover { background: var(--rose); color: var(--white); }
+
+  /* ---------- Reviews ---------- */
+  .reviews { background: linear-gradient(180deg, var(--cream-2), var(--cream)); }
+  .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .review {
+    background: var(--white); border-radius: var(--radius); padding: 34px 30px;
+    box-shadow: var(--shadow-sm); position: relative;
+  }
+  .review::before {
+    content: "\201C"; position: absolute; top: -8px; right: 22px;
+    font-family: var(--serif); font-size: 7rem; line-height: 1; color: var(--blush);
+  }
+  .stars { color: var(--gold); letter-spacing: 3px; margin-bottom: 14px; font-size: 1.1rem; }
+  .review blockquote { font-family: var(--serif); font-style: italic; font-size: 1.12rem; margin-bottom: 22px; position: relative; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; color: var(--white);
+  }
+  .reviewer strong { display: block; }
+  .reviewer span { font-size: .85rem; color: var(--cocoa-soft); }
+
+  /* ---------- Contact ---------- */
+  .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 48px; align-items: start; }
+  .contact-info h2 { margin-bottom: 16px; }
+  .contact-info > p { color: var(--cocoa-soft); margin-bottom: 30px; }
+  .info-list { list-style: none; display: grid; gap: 20px; }
+  .info-list li { display: flex; gap: 16px; align-items: flex-start; }
+  .info-list .ic {
+    flex: none; width: 46px; height: 46px; border-radius: 14px; background: var(--blush);
+    display: grid; place-items: center; font-size: 1.25rem;
+  }
+  .info-list strong { display: block; }
+  .info-list span, .info-list a { color: var(--cocoa-soft); text-decoration: none; }
+  .info-list a:hover { color: var(--rose-dark); }
+
+  .form-card { background: var(--white); border-radius: 28px; padding: clamp(26px, 4vw, 44px); box-shadow: var(--shadow); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-weight: 700; font-size: .9rem; }
+  .field label .opt { font-weight: 400; color: var(--cocoa-soft); }
+  .field input, .field textarea, .field select {
+    font: inherit; color: var(--cocoa);
+    padding: 13px 16px; border-radius: 14px;
+    border: 2px solid var(--cream-2); background: var(--cream);
+    transition: border-color .2s, background .2s;
+  }
+  .field textarea { min-height: 130px; resize: vertical; }
+  .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--rose); background: var(--white); }
+  .field.invalid input, .field.invalid textarea { border-color: #c0392b; background: #fff6f5; }
+  .error { color: #c0392b; font-size: .82rem; min-height: 1em; display: none; }
+  .field.invalid .error { display: block; }
+  .form-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; flex-wrap: wrap; }
+  .form-foot p { font-size: .85rem; color: var(--cocoa-soft); }
+
+  .success { text-align: center; padding: 20px 0; animation: slideIn .5s ease both; }
+  .success .tick {
+    width: 78px; height: 78px; margin: 0 auto 18px; border-radius: 50%; background: var(--sage);
+    display: grid; place-items: center; color: var(--white); font-size: 2.2rem;
+  }
+  .success h3 { font-size: 1.9rem; margin-bottom: 10px; }
+  .success p { color: var(--cocoa-soft); max-width: 440px; margin: 0 auto 22px; }
+  .summary {
+    text-align: left; background: var(--cream); border-radius: 16px; padding: 18px 22px;
+    margin: 0 auto 24px; max-width: 460px; font-size: .93rem;
+  }
+  .summary div { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+  .summary div span:first-child { color: var(--cocoa-soft); }
+  .summary div span:last-child { font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--cocoa); color: var(--cream-2); padding: 56px 0 30px; }
+  .foot-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; margin-bottom: 36px; }
+  footer .logo { color: var(--cream); margin-bottom: 8px; }
+  footer p { opacity: .75; font-size: .95rem; }
+  .hours { list-style: none; font-size: .95rem; }
+  .hours li { display: flex; justify-content: space-between; gap: 30px; opacity: .85; }
+  .copyright { border-top: 1px solid rgba(255,255,255,.12); padding-top: 22px; font-size: .85rem; opacity: .6; text-align: center; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 120px);
+    background: var(--cocoa); color: var(--cream); padding: 14px 24px; border-radius: 999px;
+    font-weight: 600; box-shadow: var(--shadow); z-index: 100; transition: transform .35s ease;
+  }
+  .toast.show { transform: translate(-50%, 0); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 940px) {
+    .menu-grid, .review-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 780px) {
+    section { padding: 72px 0; }
+    .hero { padding-top: 110px; text-align: center; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero .intro { margin-left: auto; margin-right: auto; }
+    .hero-ctas, .hero-badges { justify-content: center; }
+    .hero-art { order: -1; }
+    .hero-art svg { width: 260px; }
+    .menu-toggle { display: block; }
+    .nav-links {
+      position: fixed; inset: 0 0 auto 0; top: 0; padding: 90px 0 30px;
+      flex-direction: column; gap: 22px; background: var(--cream);
+      box-shadow: var(--shadow); transform: translateY(-110%); transition: transform .35s ease; z-index: -1;
+    }
+    .nav-links.open { transform: none; }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  }
+  @media (max-width: 620px) {
+    .menu-grid, .review-grid, .options, .form-grid { grid-template-columns: 1fr; }
+    .options.five .option:last-child { justify-content: flex-start; }
+    .quiz-card { min-height: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+    .petal { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="header">
+  <div class="container nav">
+    <a href="#top" class="logo" aria-label="Sugar and Bloom home">🌸 Sugar <span>&amp;</span> Bloom</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#quiz">Cake Finder</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact" class="btn btn-primary">Order Now</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div id="petals" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Boutique Bakery · Baked fresh to order</span>
+      <h1 id="hero-title">Sugar <em>&amp;</em> Bloom</h1>
+      <p class="tagline">Handcrafted cakes for life's sweetest moments</p>
+      <p class="intro">From first birthdays to forever vows, every cake is baked from scratch with real butter, seasonal fruit and a whole lot of heart — then finished by hand with flowers you'll want to keep.</p>
+      <div class="hero-ctas">
+        <a href="#quiz" class="btn btn-primary">Find Your Perfect Cake →</a>
+        <a href="#menu" class="btn btn-ghost">Browse the Menu</a>
+      </div>
+      <div class="hero-badges">
+        <div><strong>2,400+</strong>cakes delivered</div>
+        <div><strong>4.9 ★</strong>average rating</div>
+        <div><strong>100%</strong>made from scratch</div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="halo"></div>
+      <div id="heroCake"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="quiz-section" id="quiz" aria-labelledby="quiz-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cake Finder</span>
+      <h2 id="quiz-title">Not sure what to choose?</h2>
+      <p>Answer three quick questions and we'll match you with the cake that's made for your moment.</p>
+    </div>
+    <div class="quiz-card reveal">
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <div class="quiz-top">
+        <span class="quiz-step-label" id="quizLabel">Question 1 of 3</span>
+        <button class="quiz-back" id="quizBack" hidden>← Back</button>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="quiz-stage" id="quizStage" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section id="menu" aria-labelledby="menu-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our Menu</span>
+      <h2 id="menu-title">Signature cakes</h2>
+      <p>Six house favourites, each available in custom sizes and finishes. Prices shown are starting prices.</p>
+    </div>
+    <div class="menu-filters reveal" role="group" aria-label="Filter cakes by occasion">
+      <button class="filter active" data-filter="all">All Cakes</button>
+      <button class="filter" data-filter="birthday">Birthday</button>
+      <button class="filter" data-filter="wedding">Wedding</button>
+      <button class="filter" data-filter="anniversary">Anniversary</button>
+      <button class="filter" data-filter="justbecause">Just Because</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="reviews" id="reviews" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Kind Words</span>
+      <h2 id="reviews-title">Loved by our customers</h2>
+      <p>A few notes from the people we've had the joy of baking for.</p>
+    </div>
+    <div class="review-grid">
+      <article class="review reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“Our wedding cake was the talk of the night. It looked like a piece of art and tasted even better — guests were going back for thirds!”</blockquote>
+        <div class="reviewer">
+          <div class="avatar" style="background:#d9727f">EM</div>
+          <div><strong>Emily &amp; Marcus</strong><span>Grand Bloom wedding cake</span></div>
+        </div>
+      </article>
+      <article class="review reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“I ordered the Midnight Ganache for my daughter's 10th birthday. Rich, moist, and the sugar flowers made her squeal. We're customers for life.”</blockquote>
+        <div class="reviewer">
+          <div class="avatar" style="background:#9bb39a">SP</div>
+          <div><strong>Sofia P.</strong><span>Birthday celebration</span></div>
+        </div>
+      </article>
+      <article class="review reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“Surprised my wife with the Velvet Rose for our 15th anniversary. Beautifully made, perfectly sweet, and the team was a delight to work with.”</blockquote>
+        <div class="reviewer">
+          <div class="avatar" style="background:#d6a85c">JT</div>
+          <div><strong>James T.</strong><span>Anniversary surprise</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" aria-labelledby="contact-title">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Order &amp; Contact</span>
+      <h2 id="contact-title">Let's make something sweet</h2>
+      <p>Tell us about your celebration and we'll get back to you within one business day to confirm the details. We recommend ordering at least 5 days ahead — 6 weeks for weddings.</p>
+      <ul class="info-list">
+        <li><div class="ic">📍</div><div><strong>Visit the shop</strong><span id="cfgAddress"></span></div></li>
+        <li><div class="ic">📞</div><div><strong>Call us</strong><a id="cfgPhone" href="#"></a></div></li>
+        <li><div class="ic">✉️</div><div><strong>Email</strong><a id="cfgEmail" href="#"></a></div></li>
+        <li><div class="ic">🕒</div><div><strong>Open</strong><span>Tue–Sat 8am–6pm · Sun 9am–2pm</span></div></li>
+      </ul>
+    </div>
+
+    <div class="form-card reveal" id="formCard">
+      <form id="orderForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required>
+            <span class="error">Please tell us your name.</span>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com" required>
+            <span class="error">Please enter a valid email address.</span>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 123-4567" required>
+            <span class="error">Please enter a valid phone number.</span>
+          </div>
+          <div class="field">
+            <label for="date">Date needed</label>
+            <input id="date" name="date" type="date" required>
+            <span class="error">Please choose a date at least 2 days from today.</span>
+          </div>
+          <div class="field full">
+            <label for="cake">Cake <span class="opt">(optional)</span></label>
+            <select id="cake" name="cake">
+              <option value="">I'm not sure yet — help me choose</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Occasion, number of guests, flavours, colours, inscription…" required></textarea>
+            <span class="error">Please add a few details about your order.</span>
+          </div>
+        </div>
+        <div class="form-foot">
+          <p>We'll reply within 1 business day.</p>
+          <button type="submit" class="btn btn-primary">Send Order Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">🌸 Sugar <span>&amp;</span> Bloom</div>
+        <p>Handcrafted cakes for life's sweetest moments.</p>
+      </div>
+      <ul class="hours" aria-label="Opening hours">
+        <li><span>Tuesday – Saturday</span><span>8am – 6pm</span></li>
+        <li><span>Sunday</span><span>9am – 2pm</span></li>
+        <li><span>Monday</span><span>Closed</span></li>
+      </ul>
+    </div>
+    <div class="copyright">© <span id="year"></span> Sugar &amp; Bloom Bakery. Baked with love.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   Business details — edit these to update the whole page.
+   ========================================================= */
+const CONFIG = {
+  email: "hello@sugarandbloom.com",
+  phone: "(555) 123-4567",
+  address: "123 Blossom Lane, Springfield"
+};
+
+/* ---------- Menu data ---------- */
+const CAKES = [
+  {
+    id: "midnight-ganache",
+    name: "Midnight Ganache",
+    flavor: "chocolate",
+    occasions: ["birthday", "justbecause"],
+    price: 48,
+    tag: "Bestseller",
+    desc: "Three layers of dark chocolate sponge, silky salted-caramel filling and a glossy Belgian ganache drip.",
+    serves: "6\" serves 8–10",
+    colors: { base: "#5a3328", frost: "#2e1a15", accent: "#f3cfd0", tiers: 1 }
+  },
+  {
+    id: "vanilla-cloud",
+    name: "Vanilla Bean Cloud",
+    flavor: "vanilla",
+    occasions: ["birthday", "justbecause"],
+    price: 42,
+    tag: "Classic",
+    desc: "Fluffy Madagascar vanilla bean sponge with Swiss meringue buttercream and fresh berries tucked between layers.",
+    serves: "6\" serves 8–10",
+    colors: { base: "#f6e7c8", frost: "#fffaf0", accent: "#d9727f", tiers: 1 }
+  },
+  {
+    id: "velvet-rose",
+    name: "Velvet Rose",
+    flavor: "redvelvet",
+    occasions: ["anniversary", "birthday"],
+    price: 68,
+    tag: "Romantic",
+    desc: "Tender red velvet layered with tangy cream-cheese frosting, crowned with hand-piped buttercream roses.",
+    serves: "8\" serves 12–16",
+    colors: { base: "#a8323e", frost: "#fdf3ee", accent: "#b4505e", tiers: 1 }
+  },
+  {
+    id: "lemon-elderflower",
+    name: "Lemon Elderflower",
+    flavor: "lemon",
+    occasions: ["justbecause", "anniversary", "wedding"],
+    price: 64,
+    tag: "Seasonal",
+    desc: "Zesty lemon sponge with house-made lemon curd and delicate elderflower buttercream. Bright, light and floral.",
+    serves: "8\" serves 12–16",
+    colors: { base: "#f6df85", frost: "#fffbea", accent: "#9bb39a", tiers: 1 }
+  },
+  {
+    id: "champagne-blossom",
+    name: "Champagne Blossom",
+    flavor: "vanilla",
+    occasions: ["anniversary", "wedding", "birthday"],
+    price: 145,
+    tag: "Two-Tier",
+    desc: "Two tiers of champagne-soaked vanilla sponge with raspberry compote, finished with a cascade of sugar blossoms.",
+    serves: "Two-tier serves 30–35",
+    colors: { base: "#f9e1d8", frost: "#fff7f2", accent: "#d9727f", tiers: 2 }
+  },
+  {
+    id: "grand-bloom",
+    name: "Grand Bloom",
+    flavor: "any",
+    occasions: ["wedding", "anniversary"],
+    price: 320,
+    tag: "Wedding",
+    desc: "Our three-tier showpiece. Choose any flavour for each tier, finished with fresh seasonal flowers to match your palette.",
+    serves: "Three-tier serves 60–75",
+    colors: { base: "#ffffff", frost: "#f7ede4", accent: "#d6a85c", tiers: 3 }
+  }
+];
+
+/* ---------- Quiz data ---------- */
+const QUESTIONS = [
+  {
+    key: "occasion",
+    q: "What's the occasion?",
+    hint: "Every celebration deserves its own kind of cake.",
+    options: [
+      { value: "birthday", label: "Birthday", sub: "Candles & wishes", icon: "🎂" },
+      { value: "wedding", label: "Wedding", sub: "The big day", icon: "💍" },
+      { value: "anniversary", label: "Anniversary", sub: "Years of love", icon: "💐" },
+      { value: "justbecause", label: "Just Because", sub: "No reason needed", icon: "🌸" }
+    ]
+  },
+  {
+    key: "flavor",
+    q: "What flavor makes you happiest?",
+    hint: "Pick your favourite — or let us surprise you.",
+    options: [
+      { value: "chocolate", label: "Chocolate", sub: "Rich & indulgent", icon: "🍫" },
+      { value: "vanilla", label: "Vanilla", sub: "Timeless & creamy", icon: "🍦" },
+      { value: "redvelvet", label: "Red Velvet", sub: "Tangy & tender", icon: "❤️" },
+      { value: "lemon", label: "Lemon", sub: "Bright & zesty", icon: "🍋" },
+      { value: "surprise", label: "Surprise Me!", sub: "Baker's choice", icon: "✨" }
+    ]
+  },
+  {
+    key: "budget",
+    q: "What's your budget?",
+    hint: "We'll find the best fit — sizes can always be adjusted.",
+    options: [
+      { value: "u50", label: "Under $50", sub: "Small & sweet", icon: "🧁" },
+      { value: "50-100", label: "$50 – $100", sub: "Party-sized", icon: "🎉" },
+      { value: "100-200", label: "$100 – $200", sub: "A real centrepiece", icon: "🎀" },
+      { value: "200+", label: "$200+", sub: "Showstopper", icon: "👑" }
+    ]
+  }
+];
+
+const BUDGETS = {
+  "u50":     { min: 0,   max: 50,       label: "Under $50",   size: "6\" petite · serves 8–10" },
+  "50-100":  { min: 50,  max: 100,      label: "$50 – $100",  size: "8\" round · serves 12–16" },
+  "100-200": { min: 100, max: 200,      label: "$100 – $200", size: "10\" or two-tier · serves 20–35" },
+  "200+":    { min: 200, max: Infinity, label: "$200+",       size: "Tiered showpiece · serves 40+" }
+};
+
+const OCCASION_NOTES = {
+  birthday: "Perfect for blowing out candles — we'll add a personalised topper and a hand-lettered message at no extra charge.",
+  wedding: "Includes a complimentary tasting for two so you can fine-tune every tier before the big day.",
+  anniversary: "We can recreate your wedding flavours or add a little gold \"years together\" detail on top.",
+  justbecause: "Because Tuesdays deserve cake too. It's the kind of treat that turns an ordinary day into a good one."
+};
+
+/* ---------- Cake illustration (inline SVG) ---------- */
+function cakeSVG({ base, frost, accent, tiers }, width = 200) {
+  const widths = [150, 112, 76];
+  const heights = [52, 44, 38];
+  const drips = [14, 9, 19, 11, 16, 8, 13, 18, 10, 15];
+  let y = 160;
+  let parts = "";
+  for (let t = 0; t < tiers; t++) {
+    const w = tiers === 1 ? 140 : widths[t];
+    const h = tiers === 1 ? 70 : heights[t];
+    const x = 100 - w / 2;
+    y -= h;
+    parts += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${base}"/>`;
+    parts += `<rect x="${x}" y="${y + h - 8}" width="${w}" height="6" fill="rgba(0,0,0,.06)"/>`;
+    parts += `<rect x="${x - 2}" y="${y - 2}" width="${w + 4}" height="13" rx="6.5" fill="${frost}"/>`;
+    const n = Math.floor(w / 15);
+    for (let i = 0; i < n; i++) {
+      const dx = x + 6 + i * ((w - 12) / (n - 1 || 1)) - 4;
+      const dh = drips[(i + t * 3) % drips.length];
+      parts += `<rect x="${dx}" y="${y + 4}" width="8" height="${dh}" rx="4" fill="${frost}"/>`;
+    }
+    // dots of decoration
+    for (let i = 0; i < 4; i++) {
+      const cx = x + w * (0.2 + i * 0.2);
+      parts += `<circle cx="${cx}" cy="${y + h * 0.68}" r="2.6" fill="${accent}" opacity=".85"/>`;
+    }
+  }
+  // flower on top
+  const fy = y - 10;
+  let petals = "";
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
+    petals += `<circle cx="${100 + Math.cos(a) * 7}" cy="${fy + Math.sin(a) * 7}" r="6.5" fill="${accent}"/>`;
+  }
+  const leaves = `<ellipse cx="86" cy="${fy + 7}" rx="8" ry="3.5" fill="#9bb39a" transform="rotate(-25 86 ${fy + 7})"/>
+                  <ellipse cx="114" cy="${fy + 7}" rx="8" ry="3.5" fill="#9bb39a" transform="rotate(25 114 ${fy + 7})"/>`;
+  return `<svg viewBox="0 0 200 180" width="${width}" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="100" cy="166" rx="92" ry="10" fill="rgba(61,38,34,.12)"/>
+    <rect x="14" y="158" width="172" height="7" rx="3.5" fill="#e7d6c8"/>
+    <g transform="translate(0 ${tiers === 3 ? 6 : 0})">${parts}${leaves}${petals}<circle cx="100" cy="${fy}" r="4.5" fill="#d6a85c"/></g>
+  </svg>`;
+}
+
+/* ---------- Helpers ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const money = n => "$" + n.toLocaleString();
+const flavorName = f => ({ chocolate: "Chocolate", vanilla: "Vanilla", redvelvet: "Red Velvet", lemon: "Lemon", any: "Your choice", surprise: "Baker's choice" })[f];
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+/* ---------- Render menu ---------- */
+function renderMenu() {
+  const grid = $("#menuGrid");
+  grid.innerHTML = CAKES.map(c => `
+    <article class="cake-card reveal" data-id="${c.id}" data-occasions="${c.occasions.join(" ")}">
+      <div class="cake-art" style="background: linear-gradient(160deg, ${c.colors.accent}26, ${c.colors.base}33)">
+        <span class="cake-tag">${c.tag}</span>
+        ${cakeSVG(c.colors, 170)}
+      </div>
+      <div class="cake-body">
+        <h3>${c.name}</h3>
+        <p>${c.desc}</p>
+        <div class="cake-meta">${c.serves} · ${flavorName(c.flavor)}</div>
+        <div class="cake-foot">
+          <div class="price"><small>from</small>${money(c.price)}</div>
+          <button class="order-link" data-order="${c.id}">Order →</button>
+        </div>
+      </div>
+    </article>`).join("");
+
+  const select = $("#cake");
+  CAKES.forEach(c => select.insertAdjacentHTML("beforeend", `<option value="${c.id}">${c.name} — from ${money(c.price)}</option>`));
+}
+
+function setupFilters() {
+  $$(".filter").forEach(btn => btn.addEventListener("click", () => {
+    $$(".filter").forEach(b => b.classList.toggle("active", b === btn));
+    const f = btn.dataset.filter;
+    $$(".cake-card").forEach(card => {
+      const show = f === "all" || card.dataset.occasions.split(" ").includes(f);
+      card.classList.toggle("hide", !show);
+    });
+  }));
+}
+
+/* ---------- Order helpers ---------- */
+function startOrder(cakeId, note) {
+  const cake = CAKES.find(c => c.id === cakeId);
+  $("#cake").value = cakeId || "";
+  const msg = $("#message");
+  if (note && !msg.value.trim()) msg.value = note;
+  else if (cake && !msg.value.trim()) msg.value = `Hi! I'd love to order the ${cake.name}. `;
+  $("#contact").scrollIntoView({ behavior: "smooth" });
+  setTimeout(() => $("#name").focus({ preventScroll: true }), 700);
+  if (cake) toast(`${cake.name} added to your order request`);
+}
+
+/* ---------- Quiz ---------- */
+const quiz = { step: 0, answers: {} };
+
+function recommend({ occasion, flavor, budget }) {
+  const b = BUDGETS[budget];
+  let best = null, bestScore = -Infinity;
+  CAKES.forEach(c => {
+    let s = 0;
+    // flavor
+    if (flavor === "surprise") s += c.flavor === "any" ? 2 : 1.5;
+    else if (c.flavor === flavor) s += 8;
+    else if (c.flavor === "any") s += 4;
+    // occasion
+    if (c.occasions[0] === occasion) s += 3;
+    else if (c.occasions.includes(occasion)) s += 2;
+    // budget
+    if (c.price >= b.min && c.price < b.max) s += 3;
+    else if (c.price < b.min) s += 1.5;              // can be sized up
+    else if (c.price <= b.max * 1.5) s -= 1;         // a smaller size can fit
+    else s -= 3;                                      // well over budget
+    if (s > bestScore) { bestScore = s; best = c; }
+  });
+  return best;
+}
+
+function setProgress() {
+  const total = QUESTIONS.length;
+  const pct = quiz.step >= total ? 100 : (quiz.step / total) * 100;
+  $("#progressBar").style.width = pct + "%";
+  $(".progress").setAttribute("aria-valuenow", Math.round(pct));
+  $("#quizLabel").textContent = quiz.step >= total ? "Your perfect match" : `Question ${quiz.step + 1} of ${total}`;
+  $("#quizBack").hidden = quiz.step === 0;
+}
+
+function transition(renderFn, dir = "forward") {
+  const stage = $("#quizStage");
+  const current = stage.firstElementChild;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const swap = () => {
+    stage.innerHTML = "";
+    const panel = renderFn();
+    panel.classList.add("quiz-panel");
+    if (dir === "back") panel.classList.add("back-in");
+    stage.appendChild(panel);
+    setProgress();
+    const focusTarget = panel.querySelector(".option.selected, .option, .btn");
+    if (focusTarget && current) focusTarget.focus({ preventScroll: true });
+  };
+  if (current && !reduce) {
+    current.classList.add(dir === "back" ? "back-out" : "leaving");
+    setTimeout(swap, 260);
+  } else swap();
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[quiz.step];
+  const panel = document.createElement("div");
+  panel.innerHTML = `
+    <h3 class="quiz-question">${q.q}</h3>
+    <p class="quiz-hint">${q.hint}</p>
+    <div class="options ${q.options.length === 5 ? "five" : ""}" role="group" aria-label="${q.q}"></div>`;
+  const wrap = panel.querySelector(".options");
+  q.options.forEach(o => {
+    const btn = document.createElement("button");
+    btn.className = "option" + (quiz.answers[q.key] === o.value ? " selected" : "");
+    btn.type = "button";
+    btn.setAttribute("aria-pressed", quiz.answers[q.key] === o.value);
+    btn.innerHTML = `<span class="icon" aria-hidden="true">${o.icon}</span><span>${o.label}<small>${o.sub}</small></span>`;
+    btn.addEventListener("click", () => choose(q.key, o.value, btn));
+    wrap.appendChild(btn);
+  });
+  return panel;
+}
+
+let choosing = false;
+function choose(key, value, btn) {
+  if (choosing) return;
+  choosing = true;
+  quiz.answers[key] = value;
+  $$(".option", btn.parentElement).forEach(b => {
+    b.classList.toggle("selected", b === btn);
+    b.setAttribute("aria-pressed", b === btn);
+  });
+  setTimeout(() => {
+    quiz.step++;
+    transition(quiz.step < QUESTIONS.length ? renderQuestion : renderResult);
+    setTimeout(() => (choosing = false), 300);
+  }, 280);
+}
+
+function renderResult() {
+  const { occasion, flavor, budget } = quiz.answers;
+  const cake = recommend(quiz.answers);
+  const b = BUDGETS[budget];
+  const occLabel = QUESTIONS[0].options.find(o => o.value === occasion).label;
+  const flavLabel = QUESTIONS[1].options.find(o => o.value === flavor).label;
+
+  let why;
+  if (flavor === "surprise") why = `You said "surprise me" — so our bakers picked their favourite for a ${occLabel.toLowerCase()}.`;
+  else if (cake.flavor === flavor) why = `A ${flavLabel.toLowerCase()} lover's dream, and just right for a ${occLabel.toLowerCase()}.`;
+  else why = `Built around your love of ${flavLabel.toLowerCase()} — the ${cake.name} lets you choose your flavours tier by tier.`;
+  why += " " + OCCASION_NOTES[occasion];
+
+  const note = `Hi! The Cake Finder matched me with the ${cake.name}.\n` +
+    `• Occasion: ${occLabel}\n• Flavor: ${flavLabel}\n• Budget: ${b.label}\n• Suggested size: ${b.size}\n\n` +
+    `Additional details: `;
+
+  const panel = document.createElement("div");
+  panel.className = "result";
+  panel.innerHTML = `
+    <span class="eyebrow">We recommend</span>
+    <div class="cake-visual">${cakeSVG(cake.colors, 190)}</div>
+    <h3>${cake.name}</h3>
+    <p class="why">${why}</p>
+    <div class="result-details">
+      <span class="chip">${occLabel}</span>
+      <span class="chip">${flavLabel}</span>
+      <span class="chip">Suggested: <b>${b.size}</b></span>
+      <span class="chip">From <b>${money(cake.price)}</b></span>
+    </div>
+    <div class="result-actions">
+      <button class="btn btn-primary" data-act="order">Order This Cake →</button>
+      <button class="btn btn-ghost" data-act="view">See It on the Menu</button>
+      <button class="btn btn-ghost" data-act="restart">Start Over</button>
+    </div>`;
+  panel.querySelector('[data-act="order"]').onclick = () => startOrder(cake.id, note);
+  panel.querySelector('[data-act="view"]').onclick = () => {
+    $$(".filter")[0].click();
+    const card = $(`.cake-card[data-id="${cake.id}"]`);
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.classList.add("highlight");
+    setTimeout(() => card.classList.remove("highlight"), 2600);
+  };
+  panel.querySelector('[data-act="restart"]').onclick = () => {
+    quiz.step = 0; quiz.answers = {};
+    transition(renderQuestion, "back");
+  };
+  setTimeout(burstConfetti, 150);
+  return panel;
+}
+
+function burstConfetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = $("#confetti");
+  const colors = ["#d9727f", "#f3cfd0", "#9bb39a", "#d6a85c", "#b4505e"];
+  box.innerHTML = "";
+  for (let i = 0; i < 46; i++) {
+    const p = document.createElement("i");
+    p.style.left = Math.random() * 100 + "%";
+    p.style.background = colors[i % colors.length];
+    p.style.setProperty("--x", (Math.random() * 160 - 80) + "px");
+    p.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+    p.style.animationDelay = Math.random() * 0.4 + "s";
+    box.appendChild(p);
+  }
+  setTimeout(() => (box.innerHTML = ""), 2600);
+}
+
+$("#quizBack").addEventListener("click", () => {
+  if (quiz.step === 0) return;
+  quiz.step--;
+  transition(renderQuestion, "back");
+});
+
+/* ---------- Contact form ---------- */
+function isoDate(d) {
+  const off = d.getTimezoneOffset();
+  return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
+}
+function minOrderDate() {
+  const d = new Date();
+  d.setDate(d.getDate() + 2);
+  return isoDate(d);
+}
+
+const validators = {
+  name: v => v.trim().length >= 2,
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+  phone: v => v.replace(/\D/g, "").length >= 7,
+  date: v => !!v && v >= minOrderDate(),
+  message: v => v.trim().length >= 5
+};
+
+function validateField(input) {
+  const ok = validators[input.name] ? validators[input.name](input.value) : true;
+  input.closest(".field").classList.toggle("invalid", !ok);
+  input.setAttribute("aria-invalid", !ok);
+  return ok;
+}
+
+function setupForm() {
+  const form = $("#orderForm");
+  $("#date").min = minOrderDate();
+
+  Object.keys(validators).forEach(name => {
+    const input = form.elements[name];
+    input.addEventListener("blur", () => input.value && validateField(input));
+    input.addEventListener("input", () => {
+      if (input.closest(".field").classList.contains("invalid")) validateField(input);
+    });
+  });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const inputs = Object.keys(validators).map(n => form.elements[n]);
+    const results = inputs.map(validateField);
+    const firstBad = inputs[results.indexOf(false)];
+    if (firstBad) { firstBad.focus(); toast("Please check the highlighted fields"); return; }
+
+    const data = Object.fromEntries(new FormData(form));
+    const cake = CAKES.find(c => c.id === data.cake);
+    const prettyDate = new Date(data.date + "T12:00:00").toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+
+    const body =
+      `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}\nDate needed: ${prettyDate}\n` +
+      `Cake: ${cake ? cake.name : "Not sure yet"}\n\n${data.message}`;
+    const mailto = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Cake order request — " + data.name)}&body=${encodeURIComponent(body)}`;
+
+    const card = $("#formCard");
+    card.innerHTML = `
+      <div class="success" role="status">
+        <div class="tick" aria-hidden="true">✓</div>
+        <h3></h3>
+        <p>Your order request is ready. Tap below to send it to us by email, and we'll confirm the details within one business day.</p>
+        <div class="summary"></div>
+        <div class="result-actions">
+          <a class="btn btn-primary" href="${mailto}">Send to Sugar &amp; Bloom ✉️</a>
+          <button class="btn btn-ghost" id="newOrder">Start a New Request</button>
+        </div>
+      </div>`;
+    card.querySelector("h3").textContent = `Thank you, ${data.name.trim().split(" ")[0]}!`;
+    const summary = card.querySelector(".summary");
+    [["Cake", cake ? cake.name : "Not sure yet"], ["Date needed", prettyDate], ["Email", data.email], ["Phone", data.phone]]
+      .forEach(([k, v]) => {
+        const row = document.createElement("div");
+        const a = document.createElement("span"); a.textContent = k;
+        const b = document.createElement("span"); b.textContent = v;
+        row.append(a, b);
+        summary.appendChild(row);
+      });
+    card.querySelector("#newOrder").onclick = () => location.reload();
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+}
+
+/* ---------- Header, nav, reveal, petals ---------- */
+function setupChrome() {
+  const header = $("#header");
+  const onScroll = () => header.classList.toggle("scrolled", scrollY > 30);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const toggle = $("#menuToggle"), links = $("#navLinks");
+  toggle.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    toggle.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open);
+  });
+  $$("a", links).forEach(a => a.addEventListener("click", () => {
+    links.classList.remove("open"); toggle.classList.remove("open"); toggle.setAttribute("aria-expanded", false);
+  }));
+
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-order]");
+    if (btn) startOrder(btn.dataset.order);
+  });
+
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); }
+  }), { threshold: 0.12 });
+  $$(".reveal").forEach(el => io.observe(el));
+
+  const petals = $("#petals");
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement("span");
+    p.className = "petal";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.animationDuration = 9 + Math.random() * 10 + "s";
+    p.style.animationDelay = -Math.random() * 18 + "s";
+    p.style.setProperty("--drift", (Math.random() * 160 - 40) + "px");
+    const size = 9 + Math.random() * 10;
+    p.style.width = p.style.height = size + "px";
+    if (i % 3 === 0) p.style.background = "#fbe3e4";
+    petals.appendChild(p);
+  }
+
+  $("#heroCake").innerHTML = cakeSVG({ base: "#f9e1d8", frost: "#fffaf5", accent: "#d9727f", tiers: 3 }, 440);
+  $("#year").textContent = new Date().getFullYear();
+
+  $("#cfgAddress").textContent = CONFIG.address;
+  $("#cfgPhone").textContent = CONFIG.phone;
+  $("#cfgPhone").href = "tel:" + CONFIG.phone.replace(/[^\d+]/g, "");
+  $("#cfgEmail").textContent = CONFIG.email;
+  $("#cfgEmail").href = "mailto:" + CONFIG.email;
+}
+
+/* ---------- Init ---------- */
+renderMenu();
+setupFilters();
+setupForm();
+setupChrome();
+transition(renderQuestion);
+</script>
+</body>
+</html>
